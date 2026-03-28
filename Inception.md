@@ -11,12 +11,12 @@
 Como usuario visitante quiero navegar el catálogo de los álbumes para escoger los que más me interesan.
 
 **Tareas:**
-- Definir modelo de datos de álbum
+- definir modelo de datos de álbum
 - Implementar lógica de obtención de álbumes en la capa de datos
-- Gestionar estado en el ViewModel
-- Diseñar pantalla de listado de álbumes
+- gestionar estado en el ViewModel
+- diseñar pantalla de listado de álbumes
 - Implementar navegación hacia el detalle de álbum
-- Realizar pruebas
+- realizar pruebas
 
 ---
 
@@ -28,11 +28,11 @@ Como usuario visitante quiero ver el detalle de un álbum para ampliar la inform
 
 **Tareas:**
 - Implementar lógica de obtención de detalle de álbum
-- Gestionar estado en el ViewModel
-- Diseñar pantalla de detalle de álbum
-- Mostrar información relevante del álbum
-- Integrar navegación desde el listado
-- Realizar pruebas
+- gestionar estado en el ViewModel
+- diseñar pantalla de detalle de álbum
+- mostrar información relevante del álbum
+- integrar navegación desde el listado
+- realizar pruebas
 
 ---
 
@@ -43,12 +43,12 @@ Como usuario visitante quiero ver el detalle de un álbum para ampliar la inform
 Como usuario visitante quiero ver el listado de artistas para escoger los que más me interesan.
 
 **Tareas:**
-- Definir modelo de datos de artista
+- definir modelo de datos de artista
 - Implementar lógica de obtención de artistas
-- Gestionar estado en el ViewModel
-- Diseñar pantalla de listado de artistas
+- gestionar estado en el ViewModel
+- diseñar pantalla de listado de artistas
 - Implementar navegación hacia el detalle
-- Realizar pruebas
+- realizar pruebas
 
 ---
 
@@ -60,11 +60,11 @@ Como usuario visitante quiero ver el detalle de un artista para ampliar la infor
 
 **Tareas:**
 - Implementar lógica de obtención de detalle de artista
-- Gestionar estado en el ViewModel
-- Diseñar pantalla de detalle de artista
-- Mostrar información relevante
+- gestionar estado en el ViewModel
+- diseñar pantalla de detalle de artista
+- mostrar información relevante
 - Integrar navegación desde el listado
-- Realizar pruebas
+- realizar pruebas
 
 ---
 
@@ -75,12 +75,12 @@ Como usuario visitante quiero ver el detalle de un artista para ampliar la infor
 Como usuario visitante quiero consultar el listado de coleccionistas para seleccionar el que más me interese.
 
 **Tareas:**
-- Definir modelo de datos de coleccionista
+- definir modelo de datos de coleccionista
 - Implementar lógica de obtención de coleccionistas
-- Gestionar estado en el ViewModel
-- Diseñar pantalla de listado de coleccionistas
+- gestionar estado en el ViewModel
+- diseñar pantalla de listado de coleccionistas
 - Implementar navegación hacia el detalle
-- Realizar pruebas
+- realizar pruebas
 
 ---
 
@@ -92,11 +92,11 @@ Como usuario visitante quiero ver el detalle de un coleccionista para conocer su
 
 **Tareas:**
 - Implementar lógica de obtención de detalle de coleccionista
-- Gestionar estado en el ViewModel
-- Diseñar pantalla de detalle de coleccionista
-- Mostrar información relevante
+- gestionar estado en el ViewModel
+- diseñar pantalla de detalle de coleccionista
+- mostrar información relevante
 - Integrar navegación desde el listado
-- Realizar pruebas
+- realizar pruebas
 
 ---
 
@@ -107,12 +107,12 @@ Como usuario visitante quiero ver el detalle de un coleccionista para conocer su
 Como coleccionista quiero agregar un álbum al listado.
 
 **Tareas:**
-- Definir estructura de datos para creación de álbum
-- Diseñar pantalla de formulario
+- definir estructura de datos para creación de álbum
+- diseñar pantalla de formulario
 - Implementar lógica de envío de datos
-- Gestionar estado del proceso en el ViewModel
-- Validar información ingresada por el usuario
-- Realizar pruebas
+- gestionar estado del proceso en el ViewModel
+- validar información ingresada por el usuario
+- realizar pruebas
 
 ---
 
@@ -123,12 +123,12 @@ Como coleccionista quiero agregar un álbum al listado.
 Como coleccionista quiero agregar tracks a un álbum para actualizar el catálogo.
 
 **Tareas:**
-- Definir estructura de datos para tracks
-- Diseñar interfaz para agregar tracks
+- definir estructura de datos para tracks
+- diseñar interfaz para agregar tracks
 - Implementar lógica de asociación de tracks
-- Gestionar estado en el ViewModel
-- Actualizar visualización del álbum
-- Realizar pruebas
+- gestionar estado en el ViewModel
+- actualizar visualización del álbum
+- realizar pruebas
 
 ---
 
