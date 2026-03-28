@@ -1,6 +1,6 @@
-# 📌 Backlog de Producto - App Móvil Vinilos (Android - Kotlin MVVM)
+# 📌 Backlog de Producto - App Móvil Vinilos
 
-## Historias de Usuario (MVP)
+## Historias de Usuario
 
 ---
 
