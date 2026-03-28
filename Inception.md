@@ -1,7 +1,4 @@
-info Inception
-
-
-# 📌 Backlog de Producto - Inception
+# 📌 Backlog de Producto - App Móvil Vinilos
 
 ## Historias de Usuario (MVP)
 
@@ -14,11 +11,13 @@ info Inception
 Como usuario visitante quiero navegar el catálogo de los álbumes para escoger los que más me interesan.
 
 **Tareas:**
-- Crear endpoint GET `/albums`
-- Implementar servicio en frontend para consumo API
-- Diseñar vista tipo lista/grid de álbumes
-- Manejar estados (loading, error)
-- Pruebas básicas de consumo API
+- Implementar servicio para consumo de API de álbumes
+- Modelar DTO de álbum en frontend
+- Crear pantalla de listado de álbumes (cards/list)
+- Implementar navegación a detalle de álbum
+- Manejar estados (loading, error, empty)
+- Implementar scroll/paginación si aplica
+- Pruebas de consumo API
 
 ---
 
@@ -29,11 +28,12 @@ Como usuario visitante quiero navegar el catálogo de los álbumes para escoger 
 Como usuario visitante quiero ver el detalle de un álbum para ampliar la información sobre él.
 
 **Tareas:**
-- Crear endpoint GET `/albums/{id}`
-- Implementar servicio de detalle en frontend
-- Diseñar vista de detalle de álbum
-- Navegación desde listado
-- Pruebas de integración básica
+- Implementar servicio para obtener detalle de álbum
+- Crear pantalla de detalle de álbum
+- Mostrar información relevante (tracks, artista, fecha, género)
+- Integrar navegación desde listado
+- Manejo de estados (loading/error)
+- Pruebas de navegación y render
 
 ---
 
@@ -44,11 +44,12 @@ Como usuario visitante quiero ver el detalle de un álbum para ampliar la inform
 Como usuario visitante quiero ver el listado de artistas para escoger los que más me interesan.
 
 **Tareas:**
-- Crear endpoint GET `/artists`
-- Servicio frontend para artistas
-- Vista listado de artistas
-- Manejo de estados
-- Pruebas básicas
+- Implementar servicio de consumo API de artistas
+- Modelar DTO de artista
+- Crear pantalla listado de artistas
+- Implementar navegación a detalle de artista
+- Manejo de estados (loading/error)
+- Pruebas de consumo API
 
 ---
 
@@ -59,11 +60,12 @@ Como usuario visitante quiero ver el listado de artistas para escoger los que m�
 Como usuario visitante quiero ver el detalle de un artista para ampliar la información sobre él.
 
 **Tareas:**
-- Crear endpoint GET `/artists/{id}`
-- Servicio frontend detalle artista
-- Vista detalle artista
-- Navegación desde listado
-- Pruebas básicas
+- Implementar servicio para obtener detalle de artista
+- Crear pantalla de detalle de artista
+- Mostrar información (álbumes, descripción, etc.)
+- Integrar navegación desde listado
+- Manejo de estados
+- Pruebas de render
 
 ---
 
@@ -74,11 +76,12 @@ Como usuario visitante quiero ver el detalle de un artista para ampliar la infor
 Como usuario visitante quiero consultar el listado de coleccionistas para seleccionar el que más me interese.
 
 **Tareas:**
-- Crear endpoint GET `/collectors`
-- Servicio frontend
-- Vista listado de coleccionistas
+- Implementar servicio de consumo API de coleccionistas
+- Modelar DTO de coleccionista
+- Crear pantalla listado de coleccionistas
+- Implementar navegación a detalle
 - Manejo de estados
-- Pruebas básicas
+- Pruebas de consumo API
 
 ---
 
@@ -89,11 +92,12 @@ Como usuario visitante quiero consultar el listado de coleccionistas para selecc
 Como usuario visitante quiero ver el detalle de un coleccionista para conocer sus gustos musicales.
 
 **Tareas:**
-- Crear endpoint GET `/collectors/{id}`
-- Servicio frontend detalle
-- Vista detalle coleccionista
-- Navegación desde listado
-- Pruebas básicas
+- Implementar servicio para obtener detalle de coleccionista
+- Crear pantalla de detalle
+- Mostrar información (álbumes favoritos, comentarios, etc.)
+- Integrar navegación desde listado
+- Manejo de estados
+- Pruebas de render
 
 ---
 
@@ -104,11 +108,12 @@ Como usuario visitante quiero ver el detalle de un coleccionista para conocer su
 Como coleccionista quiero agregar un álbum al listado.
 
 **Tareas:**
-- Crear endpoint POST `/albums`
-- Validaciones backend
-- Formulario en frontend
-- Manejo de errores y validaciones UI
-- Pruebas de creación
+- Crear formulario de creación de álbum
+- Implementar validaciones en frontend
+- Integrar consumo de API (POST álbum)
+- Manejar estados de envío (loading/success/error)
+- Navegación tras creación exitosa
+- Pruebas de formulario
 
 ---
 
@@ -119,10 +124,11 @@ Como coleccionista quiero agregar un álbum al listado.
 Como coleccionista quiero agregar tracks a un álbum para actualizar el catálogo.
 
 **Tareas:**
-- Crear endpoint POST `/albums/{id}/tracks`
-- Validaciones backend
-- UI para agregar tracks
-- Actualización dinámica del álbum
+- Crear UI para agregar tracks a un álbum
+- Implementar formulario de tracks
+- Integrar consumo de API para asociación
+- Actualizar vista de detalle dinámicamente
+- Manejo de estados
 - Pruebas de integración
 
 ---
