@@ -68,34 +68,18 @@ Como usuario visitante quiero ver el detalle de un artista para ampliar la infor
 
 ---
 
-### HU05 - Consultar listado de coleccionistas
+### HU09 - Comentar un álbum
 **Puntos:** 5  
 
 **Descripción:**  
-Como usuario visitante quiero consultar el listado de coleccionistas para seleccionar el que más me interese.
+Como coleccionista quiero comentar un álbum para dar a conocer mi opinión.
 
 **Tareas:**
-- definir modelo de datos de coleccionista
-- Implementar lógica de obtención de coleccionistas
+- definir estructura de datos para comentarios
+- diseñar interfaz para agregar comentarios en un álbum
+- Implementar lógica para registrar comentarios
 - gestionar estado en el ViewModel
-- diseñar pantalla de listado de coleccionistas
-- Implementar navegación hacia el detalle
-- realizar pruebas
-
----
-
-### HU06 - Consultar información detallada de coleccionista
-**Puntos:** 3  
-
-**Descripción:**  
-Como usuario visitante quiero ver el detalle de un coleccionista para conocer sus gustos musicales.
-
-**Tareas:**
-- Implementar lógica de obtención de detalle de coleccionista
-- gestionar estado en el ViewModel
-- diseñar pantalla de detalle de coleccionista
-- mostrar información relevante
-- Integrar navegación desde el listado
+- actualizar visualización de comentarios en el detalle del álbum
 - realizar pruebas
 
 ---
@@ -130,6 +114,20 @@ Como coleccionista quiero agregar tracks a un álbum para actualizar el catálog
 - actualizar visualización del álbum
 - realizar pruebas
 
+---
+### HU11 - Agregar álbum a coleccionista
+**Puntos:** 5  
+
+**Descripción:**  
+Como coleccionista quiero agregar un álbum para poder venderlo o intercambiarlo.
+
+**Tareas:**
+- definir estructura de datos para asociación de álbum
+- diseñar interfaz para agregar álbum a la colección
+- Implementar lógica de asociación de álbum a coleccionista
+- gestionar estado en el ViewModel
+- Actualizar visualización de la colección
+- realizar pruebas
 ---
 
 ## Planeación de Sprints
