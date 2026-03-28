@@ -16,7 +16,7 @@ Como usuario visitante quiero navegar el catálogo de los álbumes para escoger 
 - Gestionar estado en el ViewModel
 - Diseñar pantalla de listado de álbumes
 - Implementar navegación hacia el detalle de álbum
-- Manejar estados de carga y error
+- Realizar pruebas
 
 ---
 
@@ -32,7 +32,7 @@ Como usuario visitante quiero ver el detalle de un álbum para ampliar la inform
 - Diseñar pantalla de detalle de álbum
 - Mostrar información relevante del álbum
 - Integrar navegación desde el listado
-- Manejar estados de carga y error
+- Realizar pruebas
 
 ---
 
@@ -48,7 +48,7 @@ Como usuario visitante quiero ver el listado de artistas para escoger los que m�
 - Gestionar estado en el ViewModel
 - Diseñar pantalla de listado de artistas
 - Implementar navegación hacia el detalle
-- Manejar estados de carga y error
+- Realizar pruebas
 
 ---
 
@@ -64,7 +64,7 @@ Como usuario visitante quiero ver el detalle de un artista para ampliar la infor
 - Diseñar pantalla de detalle de artista
 - Mostrar información relevante
 - Integrar navegación desde el listado
-- Manejar estados de carga y error
+- Realizar pruebas
 
 ---
 
@@ -80,7 +80,7 @@ Como usuario visitante quiero consultar el listado de coleccionistas para selecc
 - Gestionar estado en el ViewModel
 - Diseñar pantalla de listado de coleccionistas
 - Implementar navegación hacia el detalle
-- Manejar estados de carga y error
+- Realizar pruebas
 
 ---
 
@@ -96,7 +96,7 @@ Como usuario visitante quiero ver el detalle de un coleccionista para conocer su
 - Diseñar pantalla de detalle de coleccionista
 - Mostrar información relevante
 - Integrar navegación desde el listado
-- Manejar estados de carga y error
+- Realizar pruebas
 
 ---
 
@@ -112,7 +112,7 @@ Como coleccionista quiero agregar un álbum al listado.
 - Implementar lógica de envío de datos
 - Gestionar estado del proceso en el ViewModel
 - Validar información ingresada por el usuario
-- Manejar estados de éxito y error
+- Realizar pruebas
 
 ---
 
@@ -128,7 +128,7 @@ Como coleccionista quiero agregar tracks a un álbum para actualizar el catálog
 - Implementar lógica de asociación de tracks
 - Gestionar estado en el ViewModel
 - Actualizar visualización del álbum
-- Manejar estados de éxito y error
+- Realizar pruebas
 
 ---
 
