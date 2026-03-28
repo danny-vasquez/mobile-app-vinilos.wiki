@@ -140,10 +140,10 @@ Como coleccionista quiero agregar tracks a un álbum para actualizar el catálog
 
 ### Sprint 2
 - HU03 - Listado de artistas
-- HU04 - Detalle de artista
-- HU05 - Listado de coleccionistas
+- HU04 - Detalle de artista ??
+- HU05 - Listado de coleccionistas ??
 
 ### Sprint 3
-- HU06 - Detalle de coleccionista
-- HU07 - Crear álbum
-- HU08 - Asociar tracks
+- HU06 - Detalle de coleccionista ??
+- HU07 - Crear álbum ??
+- HU08 - Asociar tracks ??
