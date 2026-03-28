@@ -138,10 +138,10 @@ Como coleccionista quiero agregar un álbum para poder venderlo o intercambiarlo
 
 ### Sprint 2
 - HU03 - Listado de artistas
-- HU04 - Detalle de artista ??
+- HU04 - Detalle de artista
 - HU05 - comentar un álbum
 
 ### Sprint 3
-- HU07 - Crear álbum ??
-- HU08 - Asociar tracks ??
+- HU07 - Crear álbum
+- HU08 - Asociar tracks
 - HU11 - Agregar álbum a coleccionista
