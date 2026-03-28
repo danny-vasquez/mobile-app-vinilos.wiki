@@ -1,4 +1,4 @@
-# 📌 Backlog de Producto - App Móvil Vinilos
+# Backlog de Producto - App Móvil Vinilos
 
 ## Historias de Usuario
 
@@ -132,7 +132,7 @@ Como coleccionista quiero agregar tracks a un álbum para actualizar el catálog
 
 ---
 
-## 📌 Planeación de Sprints
+## Planeación de Sprints
 
 ### Sprint 1
 - HU01 - Consultar catálogo de álbumes
