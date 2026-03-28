@@ -1,13 +1,4 @@
-# 📌 Backlog de Producto - App Móvil Vinilos (Android - Kotlin)
-
-## Stack sugerido
-- Kotlin
-- Retrofit (consumo API)
-- ViewModel + LiveData / StateFlow
-- Navigation Component
-- (Opcional) Jetpack Compose
-
----
+# 📌 Backlog de Producto - App Móvil Vinilos (Android - Kotlin MVVM)
 
 ## Historias de Usuario (MVP)
 
@@ -20,15 +11,12 @@
 Como usuario visitante quiero navegar el catálogo de los álbumes para escoger los que más me interesan.
 
 **Tareas:**
-- Configurar cliente HTTP con Retrofit
-- Crear interface API (`AlbumService`)
-- Definir data class `Album`
-- Implementar Repository para álbumes
-- Crear ViewModel (`AlbumListViewModel`)
-- Implementar pantalla de listado de álbumes
-- Manejo de estados (Loading, Success, Error)
-- Implementar navegación a detalle
-- Pruebas básicas de consumo API
+- Definir modelo de datos de álbum
+- Implementar lógica de obtención de álbumes en la capa de datos
+- Gestionar estado en el ViewModel
+- Diseñar pantalla de listado de álbumes
+- Implementar navegación hacia el detalle de álbum
+- Manejar estados de carga y error
 
 ---
 
@@ -39,14 +27,12 @@ Como usuario visitante quiero navegar el catálogo de los álbumes para escoger 
 Como usuario visitante quiero ver el detalle de un álbum para ampliar la información sobre él.
 
 **Tareas:**
-- Extender `AlbumService` para detalle de álbum
-- Crear Repository method `getAlbumById`
-- Crear `AlbumDetailViewModel`
-- Implementar pantalla de detalle de álbum
-- Renderizar tracks, artista, fecha, género
-- Manejo de estados
-- Navegación desde listado
-- Pruebas de renderizado
+- Implementar lógica de obtención de detalle de álbum
+- Gestionar estado en el ViewModel
+- Diseñar pantalla de detalle de álbum
+- Mostrar información relevante del álbum
+- Integrar navegación desde el listado
+- Manejar estados de carga y error
 
 ---
 
@@ -57,14 +43,12 @@ Como usuario visitante quiero ver el detalle de un álbum para ampliar la inform
 Como usuario visitante quiero ver el listado de artistas para escoger los que más me interesan.
 
 **Tareas:**
-- Crear interface API para artistas
-- Definir data class `Artist`
-- Implementar Repository
-- Crear `ArtistListViewModel`
-- Implementar pantalla listado de artistas
-- Navegación a detalle
-- Manejo de estados
-- Pruebas básicas
+- Definir modelo de datos de artista
+- Implementar lógica de obtención de artistas
+- Gestionar estado en el ViewModel
+- Diseñar pantalla de listado de artistas
+- Implementar navegación hacia el detalle
+- Manejar estados de carga y error
 
 ---
 
@@ -75,13 +59,12 @@ Como usuario visitante quiero ver el listado de artistas para escoger los que m�
 Como usuario visitante quiero ver el detalle de un artista para ampliar la información sobre él.
 
 **Tareas:**
-- Método API `getArtistById`
-- Repository para detalle
-- `ArtistDetailViewModel`
-- Pantalla detalle artista
-- Mostrar álbumes asociados
-- Manejo de estados
-- Pruebas de UI
+- Implementar lógica de obtención de detalle de artista
+- Gestionar estado en el ViewModel
+- Diseñar pantalla de detalle de artista
+- Mostrar información relevante
+- Integrar navegación desde el listado
+- Manejar estados de carga y error
 
 ---
 
@@ -92,14 +75,12 @@ Como usuario visitante quiero ver el detalle de un artista para ampliar la infor
 Como usuario visitante quiero consultar el listado de coleccionistas para seleccionar el que más me interese.
 
 **Tareas:**
-- Crear API service para coleccionistas
-- Data class `Collector`
-- Repository
-- `CollectorListViewModel`
-- Pantalla listado coleccionistas
-- Navegación a detalle
-- Manejo de estados
-- Pruebas básicas
+- Definir modelo de datos de coleccionista
+- Implementar lógica de obtención de coleccionistas
+- Gestionar estado en el ViewModel
+- Diseñar pantalla de listado de coleccionistas
+- Implementar navegación hacia el detalle
+- Manejar estados de carga y error
 
 ---
 
@@ -110,13 +91,12 @@ Como usuario visitante quiero consultar el listado de coleccionistas para selecc
 Como usuario visitante quiero ver el detalle de un coleccionista para conocer sus gustos musicales.
 
 **Tareas:**
-- Método API `getCollectorById`
-- Repository
-- `CollectorDetailViewModel`
-- Pantalla detalle coleccionista
-- Mostrar álbumes favoritos / comentarios
-- Manejo de estados
-- Pruebas de UI
+- Implementar lógica de obtención de detalle de coleccionista
+- Gestionar estado en el ViewModel
+- Diseñar pantalla de detalle de coleccionista
+- Mostrar información relevante
+- Integrar navegación desde el listado
+- Manejar estados de carga y error
 
 ---
 
@@ -127,14 +107,12 @@ Como usuario visitante quiero ver el detalle de un coleccionista para conocer su
 Como coleccionista quiero agregar un álbum al listado.
 
 **Tareas:**
-- Definir request model `CreateAlbumRequest`
-- Implementar endpoint POST en Retrofit
-- Crear formulario UI (inputs + validaciones)
-- `CreateAlbumViewModel`
-- Manejo de estado (Loading/Success/Error)
-- Navegación tras creación
-- Validaciones de campos
-- Pruebas de flujo completo
+- Definir estructura de datos para creación de álbum
+- Diseñar pantalla de formulario
+- Implementar lógica de envío de datos
+- Gestionar estado del proceso en el ViewModel
+- Validar información ingresada por el usuario
+- Manejar estados de éxito y error
 
 ---
 
@@ -145,13 +123,12 @@ Como coleccionista quiero agregar un álbum al listado.
 Como coleccionista quiero agregar tracks a un álbum para actualizar el catálogo.
 
 **Tareas:**
-- Definir request model `TrackRequest`
-- Implementar endpoint de asociación en Retrofit
-- Crear UI para agregar tracks
-- `TrackViewModel`
-- Actualizar UI dinámicamente (lista de tracks)
-- Manejo de estados
-- Pruebas de integración
+- Definir estructura de datos para tracks
+- Diseñar interfaz para agregar tracks
+- Implementar lógica de asociación de tracks
+- Gestionar estado en el ViewModel
+- Actualizar visualización del álbum
+- Manejar estados de éxito y error
 
 ---
 
