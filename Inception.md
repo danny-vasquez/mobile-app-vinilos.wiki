@@ -129,7 +129,9 @@ Como coleccionista quiero agregar un álbum para poder venderlo o intercambiarlo
 - Actualizar visualización de la colección
 - realizar pruebas
 ---
-
+## Prototipo
+enlace: https://www.figma.com/design/Mdd4Q4qqqD0NkOD1Z8Dmck/Vinilos?node-id=0-1&t=dXf8z2svme5OK3Xq-1
+---
 ## Planeación de Sprints
 
 ### Sprint 1
