@@ -129,8 +129,11 @@ Como coleccionista quiero agregar un álbum para poder venderlo o intercambiarlo
 - Actualizar visualización de la colección
 - realizar pruebas
 ---
-## Prototipo
+## Prototipo (UX/UI)
 enlace: https://www.figma.com/design/Mdd4Q4qqqD0NkOD1Z8Dmck/Vinilos?node-id=0-1&t=dXf8z2svme5OK3Xq-1
+
+## Contrato equipo
+enlace: https://uniandes-my.sharepoint.com/:w:/g/personal/df_acevedo_uniandes_edu_co/IQD0rPyJsuLXRogRoJ-y3k0zAWlXq-JmYbA7LAxsEPAxuBA?e=5rCP3l
 ---
 ## Planeación de Sprints
 
