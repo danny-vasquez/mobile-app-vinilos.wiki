@@ -1,1 +1,3 @@
-info Sprint 1
+## Estrategia de Pruebas
+
+hola mundo
