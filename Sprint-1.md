@@ -1,9 +1,7 @@
 ## Arquitectura
 
 **Diagrama de paquetes:**
-
-<img width="981" height="821" alt="Diagrama_de_paquetes" src="https://github.com/user-attachments/assets/6dcf9b1c-4a18-43a5-b707-b27f4361cbd2" />
-
+<img width="1142" height="819" alt="image" src="https://github.com/user-attachments/assets/1532a2f7-0665-4d0b-8090-a8815d5ffed4" />
 
 
 **Diagrama de componentes:**
