@@ -38,7 +38,7 @@ Framework oficial de Android para pruebas de UI instrumentadas (end-to-end).
 | 4 | `emptyViewIsHiddenWhenAlbumsExist` | El mensaje de lista vacía no es visible cuando hay álbumes |
 | 5 | `clickingFirstAlbumNavigatesToDetail` | Al tocar el primer álbum se navega a la pantalla de detalle |
 
-### AlbumDetailE2ETest — Detalle de álbum
+**AlbumDetailE2ETest — Detalle de álbum**
 
 | # | Caso de prueba | Resultado esperado |
 |---|---|---|
@@ -51,7 +51,7 @@ Framework oficial de Android para pruebas de UI instrumentadas (end-to-end).
 | 7 | `albumCoverIsDisplayed` | La portada del álbum es visible |
 | 8 | `progressBarIsHiddenAfterLoading` | El indicador de carga desaparece tras recibir datos |
 
-### NavigationE2ETest — Navegación
+**NavigationE2ETest — Navegación**
 
 | # | Caso de prueba | Resultado esperado |
 |---|---|---|
@@ -61,9 +61,9 @@ Framework oficial de Android para pruebas de UI instrumentadas (end-to-end).
 
 **Total: 16 casos de prueba**
 
-## Configuración técnica
+**Configuración técnica**
 
-### Sincronización de red (IdlingResource)
+**Sincronización de red (IdlingResource)**
 
 La app usa Volley para llamadas HTTP asíncronas. Para que Espresso espere a que las respuestas lleguen antes de verificar la UI, se implementó un `CountingIdlingResource` en `EspressoIdlingResource.kt` integrado al `NetworkServiceAdapter`.
 
@@ -75,7 +75,7 @@ NetworkServiceAdapter.getAlbums() / getAlbum()
 
 Los tests registran el IdlingResource en `@Before` y lo desregistran en `@After`.
 
-### Compatibilidad de emulador
+**Compatibilidad de emulador**
 
 Espresso requiere **API 34 (Android 14)** o inferior. Las versiones API 35+ bloquean el acceso por reflexión a `InputManager.getInstance()` que Espresso usa para inyectar eventos táctiles.
 
