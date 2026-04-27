@@ -19,6 +19,76 @@
 
 link documento estrategia de pruebas: [link-estrategia](https://uniandes-my.sharepoint.com/:w:/g/personal/al_ospinar1_uniandes_edu_co/IQCx9FY_UyjyQJ326GAKDl47Ade5ezpNZQFYj2gF4yPc5Bg?e=uzvo1U)
 
+# Estrategia de Pruebas E2E — Vinilos
+
+## Herramienta
+
+**Espresso** (androidx.test.espresso:espresso-core:3.6.1)  
+Framework oficial de Android para pruebas de UI instrumentadas (end-to-end).
+
+## Alcance
+
+Las pruebas cubren los dos flujos principales de la aplicación:
+
+| Flujo | Pantalla |
+|---|---|
+| Listado de álbumes | `AlbumsFragment` |
+| Detalle de un álbum | `AlbumDetailFragment` |
+| Navegación entre pantallas | `AlbumsFragment` → `AlbumDetailFragment` → back |
+
+## Casos de prueba
+
+### AlbumsListE2ETest — Lista de álbumes
+
+| # | Caso de prueba | Resultado esperado |
+|---|---|---|
+| 1 | `albumsListIsDisplayed` | El RecyclerView de álbumes es visible al iniciar la app |
+| 2 | `albumsAreLoadedSuccessfully` | Se muestra al menos un álbum después de cargar |
+| 3 | `progressBarIsHiddenAfterLoading` | El indicador de carga desaparece tras recibir datos |
+| 4 | `emptyViewIsHiddenWhenAlbumsExist` | El mensaje de lista vacía no es visible cuando hay álbumes |
+| 5 | `clickingFirstAlbumNavigatesToDetail` | Al tocar el primer álbum se navega a la pantalla de detalle |
+
+### AlbumDetailE2ETest — Detalle de álbum
+
+| # | Caso de prueba | Resultado esperado |
+|---|---|---|
+| 1 | `albumDetailScrollViewIsDisplayed` | El contenido del detalle es visible |
+| 2 | `albumNameIsDisplayedAndNotEmpty` | El nombre del álbum se muestra con texto |
+| 3 | `albumGenreIsDisplayed` | El género es visible |
+| 4 | `albumReleaseDateIsDisplayed` | La fecha de lanzamiento es visible |
+| 5 | `albumRecordLabelIsDisplayed` | El sello discográfico es visible |
+| 6 | `albumDescriptionIsDisplayed` | La descripción es visible |
+| 7 | `albumCoverIsDisplayed` | La portada del álbum es visible |
+| 8 | `progressBarIsHiddenAfterLoading` | El indicador de carga desaparece tras recibir datos |
+
+### NavigationE2ETest — Navegación
+
+| # | Caso de prueba | Resultado esperado |
+|---|---|---|
+| 1 | `albumListIsFirstScreen` | La lista de álbumes es la pantalla inicial |
+| 2 | `navigateFromListToDetailAndBack` | Se puede navegar de la lista al detalle y regresar |
+| 3 | `navigateToSecondAlbumDetail` | Se puede navegar al detalle del segundo álbum |
+
+**Total: 16 casos de prueba**
+
+## Configuración técnica
+
+### Sincronización de red (IdlingResource)
+
+La app usa Volley para llamadas HTTP asíncronas. Para que Espresso espere a que las respuestas lleguen antes de verificar la UI, se implementó un `CountingIdlingResource` en `EspressoIdlingResource.kt` integrado al `NetworkServiceAdapter`.
+
+```
+NetworkServiceAdapter.getAlbums() / getAlbum()
+  │── increment()  ← antes de enviar la petición
+  └── decrement()  ← al recibir respuesta o error
+```
+
+Los tests registran el IdlingResource en `@Before` y lo desregistran en `@After`.
+
+### Compatibilidad de emulador
+
+Espresso requiere **API 34 (Android 14)** o inferior. Las versiones API 35+ bloquean el acceso por reflexión a `InputManager.getInstance()` que Espresso usa para inyectar eventos táctiles.
+
 
 
 
