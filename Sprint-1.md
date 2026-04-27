@@ -50,6 +50,7 @@ Framework oficial de Android para pruebas de UI instrumentadas (end-to-end).
 | 6 | `albumDescriptionIsDisplayed` | La descripción es visible |
 | 7 | `albumCoverIsDisplayed` | La portada del álbum es visible |
 | 8 | `progressBarIsHiddenAfterLoading` | El indicador de carga desaparece tras recibir datos |
+<img width="1447" height="370" alt="image" src="https://github.com/user-attachments/assets/b6f437ff-7c5d-4eb8-9572-47f8d1466835" />
 
 **NavigationE2ETest — Navegación**
 
