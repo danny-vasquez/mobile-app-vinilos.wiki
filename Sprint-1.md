@@ -5,6 +5,8 @@
 | HU01 | Consultar catálogo de álbumes (Listar Álbumes)          |
 | HU02 | Detalle de álbum                       |
 
+# --> Diseño arquitectónico
+
 **Diagrama de paquetes:**
 <img width="1142" height="819" alt="image" src="https://github.com/user-attachments/assets/1532a2f7-0665-4d0b-8090-a8815d5ffed4" />
 
