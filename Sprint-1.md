@@ -26,16 +26,6 @@ link documento estrategia de pruebas: [link-estrategia](https://uniandes-my.shar
 **Espresso** (androidx.test.espresso:espresso-core:3.6.1)  
 Framework oficial de Android para pruebas de UI instrumentadas (end-to-end).
 
-## Alcance
-
-Las pruebas cubren los dos flujos principales de la aplicación:
-
-| Flujo | Pantalla |
-|---|---|
-| Listado de álbumes | `AlbumsFragment` |
-| Detalle de un álbum | `AlbumDetailFragment` |
-| Navegación entre pantallas | `AlbumsFragment` → `AlbumDetailFragment` → back |
-
 ## Casos de prueba
 
 ### AlbumsListE2ETest — Lista de álbumes
