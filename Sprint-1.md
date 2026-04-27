@@ -26,6 +26,9 @@ link documento estrategia de pruebas: [link-estrategia](https://uniandes-my.shar
 **Espresso** (androidx.test.espresso:espresso-core:3.6.1)  
 Framework oficial de Android para pruebas de UI instrumentadas (end-to-end).
 
+**[IMPORTANTE]Compatibilidad de emulador**
+Espresso requiere **API 34 (Android 14)** o inferior. Las versiones API 35+ bloquean el acceso por reflexión a `InputManager.getInstance()` que Espresso usa para inyectar eventos táctiles. En el ejemplo se hizo con un Pixel 4 API 34.
+
 **Casos de prueba**
 
 **AlbumsListE2ETest — Lista de álbumes**
@@ -60,6 +63,7 @@ Framework oficial de Android para pruebas de UI instrumentadas (end-to-end).
 | 1 | `albumListIsFirstScreen` | La lista de álbumes es la pantalla inicial |
 | 2 | `navigateFromListToDetailAndBack` | Se puede navegar de la lista al detalle y regresar |
 | 3 | `navigateToSecondAlbumDetail` | Se puede navegar al detalle del segundo álbum |
+<img width="1233" height="418" alt="image" src="https://github.com/user-attachments/assets/452229d2-cb86-49b0-bd19-c8bc60e8efc3" />
 
 **Total: 16 casos de prueba**
 
@@ -76,10 +80,6 @@ NetworkServiceAdapter.getAlbums() / getAlbum()
 ```
 
 Los tests registran el IdlingResource en `@Before` y lo desregistran en `@After`.
-
-**Compatibilidad de emulador**
-
-Espresso requiere **API 34 (Android 14)** o inferior. Las versiones API 35+ bloquean el acceso por reflexión a `InputManager.getInstance()` que Espresso usa para inyectar eventos táctiles.
 
 
 
