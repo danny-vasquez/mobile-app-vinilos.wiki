@@ -26,7 +26,7 @@ link documento estrategia de pruebas: [link-estrategia](https://uniandes-my.shar
 **Espresso** (androidx.test.espresso:espresso-core:3.6.1)  
 Framework oficial de Android para pruebas de UI instrumentadas (end-to-end).
 
-**Casos de prueba**
+*Casos de prueba*
 
 **AlbumsListE2ETest — Lista de álbumes**
 
