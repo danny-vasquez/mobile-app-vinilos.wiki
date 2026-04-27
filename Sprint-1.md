@@ -28,7 +28,7 @@ Framework oficial de Android para pruebas de UI instrumentadas (end-to-end).
 
 **Casos de prueba**
 
-### AlbumsListE2ETest — Lista de álbumes
+**AlbumsListE2ETest — Lista de álbumes**
 
 | # | Caso de prueba | Resultado esperado |
 |---|---|---|
