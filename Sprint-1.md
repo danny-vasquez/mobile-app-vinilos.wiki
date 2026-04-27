@@ -37,6 +37,7 @@ Framework oficial de Android para pruebas de UI instrumentadas (end-to-end).
 | 3 | `progressBarIsHiddenAfterLoading` | El indicador de carga desaparece tras recibir datos |
 | 4 | `emptyViewIsHiddenWhenAlbumsExist` | El mensaje de lista vacía no es visible cuando hay álbumes |
 | 5 | `clickingFirstAlbumNavigatesToDetail` | Al tocar el primer álbum se navega a la pantalla de detalle |
+<img width="1356" height="423" alt="image" src="https://github.com/user-attachments/assets/9ae428c7-e5c1-454a-be7f-d773554a5a7b" />
 
 **AlbumDetailE2ETest — Detalle de álbum**
 
