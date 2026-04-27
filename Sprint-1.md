@@ -26,7 +26,7 @@ link documento estrategia de pruebas: [link-estrategia](https://uniandes-my.shar
 **Espresso** (androidx.test.espresso:espresso-core:3.6.1)  
 Framework oficial de Android para pruebas de UI instrumentadas (end-to-end).
 
-**[IMPORTANTE]Compatibilidad de emulador**
+**[IMPORTANTE] Compatibilidad de emulador**
 Espresso requiere **API 34 (Android 14)** o inferior. Las versiones API 35+ bloquean el acceso por reflexión a `InputManager.getInstance()` que Espresso usa para inyectar eventos táctiles. En el ejemplo se hizo con un Pixel 4 API 34.
 
 **Casos de prueba**
