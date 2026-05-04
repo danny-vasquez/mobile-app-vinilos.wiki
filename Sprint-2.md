@@ -32,7 +32,7 @@
 
 # --> Estrategia de Pruebas
 
-link documento estrategia de pruebas: [link-estrategia](https://uniandes-my.sharepoint.com/:w:/r/personal/al_ospinar1_uniandes_edu_co/Documents/MISO/segundo%20semestre/MISW4203-%20MOVILES/estrategia-pruebas%20SPRINT%202.docx?d=wea0adfd7b2204df4b7fb5db0082d259c&csf=1&web=1&e=fQ3DWs)
+link documento estrategia de pruebas: [link-estrategia](https://uniandes-my.sharepoint.com/:w:/g/personal/al_ospinar1_uniandes_edu_co/IQDX3wrqILL0Tbf7XbAILSWcAb-ynSK4P8ZQfzPrl-w0n7c?e=zShWHs)
 
 # --> Pruebas E2E y Resultados
 
