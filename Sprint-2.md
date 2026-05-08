@@ -9,18 +9,17 @@
 # --> Diseño arquitectónico
 
 **Diagrama de paquetes:**
-<img width="1142" height="819" alt="image" src="https://github.com/user-attachments/assets/1532a2f7-0665-4d0b-8090-a8815d5ffed4" />
+<img width="1047" height="802" alt="image" src="https://github.com/user-attachments/assets/f56ab7ca-4fc9-40c7-bec7-1c0bc7004da7" />
 
 
 **Diagrama de componentes:**
 
-<img width="1187" height="835" alt="Diagrama_de_componentes" src="https://github.com/user-attachments/assets/ca9fd86f-dda6-4c9f-a1f8-986132d97377" />
+<img width="1360" height="761" alt="image" src="https://github.com/user-attachments/assets/b3c7af8f-c1cf-49c6-bd6e-0a49488b0a0e" />
 
 
 
 **Diagrama de clases:**
-
-<img width="923" height="842" alt="Diagrama_de_clases" src="https://github.com/user-attachments/assets/1f013104-a66d-463d-9767-973dd10637bc" />
+<img width="1066" height="838" alt="image" src="https://github.com/user-attachments/assets/55aea61d-a66e-42cc-a485-fa722d9a1d79" />
 
 # --> reflexión de la estimación de la iteración 1
 
