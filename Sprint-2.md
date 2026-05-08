@@ -19,7 +19,7 @@
 
 
 **Diagrama de clases:**
-<img width="1062" height="846" alt="image" src="https://github.com/user-attachments/assets/ddfbbab6-5f76-4bce-a2ef-ed26f52f87e5" />
+<img width="1077" height="831" alt="image" src="https://github.com/user-attachments/assets/19eda045-3460-4c44-8136-b53046e30e01" />
 # --> reflexión de la estimación de la iteración 1
 
 **gráfica de velocidad de la iteración 1**
