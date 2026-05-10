@@ -102,14 +102,18 @@ Espresso requiere **API 34 (Android 14)** o inferior. Las versiones API 35+ bloq
 | 8 | `progressBarIsHiddenAfterLoading` | El indicador de carga desaparece tras recibir datos |
 <img width="1447" height="370" alt="image" src="https://github.com/user-attachments/assets/b6f437ff-7c5d-4eb8-9572-47f8d1466835" />
 
-**NavigationE2ETest — Navegación**
+**commentE2ETest/CommentModelTest— Comentar un album**
 
 | # | Caso de prueba | Resultado esperado |
 |---|---|---|
-| 1 | `albumListIsFirstScreen` | La lista de álbumes es la pantalla inicial |
-| 2 | `navigateFromListToDetailAndBack` | Se puede navegar de la lista al detalle y regresar |
-| 3 | `navigateToSecondAlbumDetail` | Se puede navegar al detalle del segundo álbum |
-<img width="1233" height="418" alt="image" src="https://github.com/user-attachments/assets/452229d2-cb86-49b0-bd19-c8bc60e8efc3" />
+| 1 | `comment data class holds expected values` | Los datos (id, descripción, calificación, collectorId y nombre) se almacenan correctamente en el modelo. |
+| 2 | `can update collectorName` | El campo collectorName es mutable y permite ser actualizado tras la creación del objeto (necesario para el cruce de datos). |
+| 3 | `two comments with same data are equal` | La lógica de comparación de objetos funciona correctamente para la gestión de listas en el adaptador. |
+| 4 | `testAddCommentFlow` | (E2E) El usuario puede navegar al detalle, abrir el diálogo, llenar los datos, calificar y ver el mensaje de éxito "Comentario agregado exitosamente". |
+| 5| `testAddCommentFlow` | (E2E) Si el usuario intenta guardar el comentario con campos vacíos, se muestra el error "Por favor complete todos los campos". |
+<img width="1757" height="326" alt="image" src="https://github.com/user-attachments/assets/26f2c3bc-8bce-4cbc-8a11-67fe5ea03a77" />
+<img width="1463" height="324" alt="image" src="https://github.com/user-attachments/assets/9c82a8c8-708f-49d2-a561-444999156530" />
+
 
 **Total: 16 casos de prueba**
 
