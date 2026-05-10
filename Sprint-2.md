@@ -20,9 +20,42 @@
 
 **Diagrama de clases:**
 <img width="1077" height="831" alt="image" src="https://github.com/user-attachments/assets/19eda045-3460-4c44-8136-b53046e30e01" />
-# --> reflexión de la estimación de la iteración 1
+# Reflexión de la estimación – Iteración 1
 
-**gráfica de velocidad de la iteración 1**
+Durante la iteración 1, el equipo trabajó en dos Historias de Usuario relacionadas con la consulta de álbumes y visualización de detalles dentro de la aplicación. La planeación inicial contempló un total de **8 puntos de historia**, distribuidos en la HU01 con 5 puntos y la HU02 con 3 puntos.
+
+El sprint tuvo una duración de **2 semanas** y contó con la participación de **4 integrantes del equipo**. Al finalizar la iteración, ambas historias fueron completadas exitosamente, logrando cumplir el 100% de los objetivos definidos para el sprint.
+
+La estimación realizada fue adecuada para la capacidad del equipo, ya que las tareas pudieron desarrollarse dentro del tiempo previsto sin generar sobrecarga significativa. Además, la división de actividades entre diseño de interfaz, manejo de datos, gestión de estados y pruebas permitió mantener una distribución equilibrada del trabajo.
+
+Uno de los aspectos positivos identificados fue que las tareas técnicas estaban claramente definidas desde el inicio, lo que facilitó la organización y redujo la incertidumbre durante el desarrollo. Asimismo, la reutilización de componentes entre el listado y el detalle de álbum ayudó a optimizar tiempos de implementación.
+
+Como oportunidad de mejora, el equipo considera importante seguir refinando las estimaciones en futuras iteraciones, especialmente en tareas relacionadas con pruebas e integración de navegación, ya que estas pueden requerir más tiempo del esperado dependiendo de la complejidad de la aplicación.
+
+En conclusión, la iteración 1 tuvo una velocidad estable y acorde con la capacidad del equipo, alcanzando una velocidad de **8 puntos completados por sprint**, lo que servirá como referencia para planificar próximas iteraciones.
+
+---
+
+# Tabla de Historias de Usuario – Sprint 1
+
+| Historia de Usuario | Descripción | Puntos | Estado |
+|---|---|---|---|
+| HU01 | Consultar catálogo de álbumes | 5 | Completada |
+| HU02 | Consultar información detallada de un álbum | 3 | Completada |
+
+---
+
+# Velocidad del Sprint 1
+
+| Sprint | Puntos comprometidos | Puntos completados | Velocidad |
+|---|---|---|---|
+| Sprint 1 | 8 | 8 | 8 |
+
+---
+
+# Gráfica de velocidad del Sprint 1
+
+<img width="1400" height="1000" alt="velocidad" src="https://github.com/user-attachments/assets/09ec31d2-418b-4fab-bc7a-2b56857f3c7a" />
 
 # -->  micro-optimizaciones realizadas
 
