@@ -57,7 +57,117 @@ En conclusión, la iteración 1 tuvo una velocidad estable y acorde con la capac
 
 <img width="1400" height="1000" alt="velocidad" src="https://github.com/user-attachments/assets/09ec31d2-418b-4fab-bc7a-2b56857f3c7a" />
 
-# -->  micro-optimizaciones realizadas
+# Micro-optimizaciones realizadas
+
+Se realizó un análisis de la arquitectura actual de la aplicación antes de aplicar cualquier cambio, evaluando cuatro áreas: concurrencia, caché en memoria, estructuras de datos y carga de imágenes. A continuación se documentan las decisiones técnicas tomadas y su justificación.
+
+---
+
+## 1. Caché en memoria para pantallas de detalle
+
+**Archivos modificados:** `NetworkServiceAdapter.kt`
+
+**Problema identificado:**  
+Cada vez que el usuario navegaba al detalle de un álbum o artista y regresaba (`navigateUp()`), el Fragment de detalle era destruido junto con su ViewModel. Al volver a abrir el mismo detalle, se disparaba una nueva llamada de red aunque los datos no hubieran cambiado.
+
+**Solución implementada:**  
+Se agregaron dos mapas de caché como campos del Singleton de `NetworkServiceAdapter`:
+
+```kotlin
+private val albumCache = HashMap<Int, Album>()
+private val artistCache = HashMap<String, ArtistDetail>()
+```
+
+Los métodos `getAlbum()` y `getArtistDetail()` consultan el caché antes de hacer la petición de red. Si el dato existe, lo retornan inmediatamente; si no, realizan la petición HTTP y almacenan el resultado antes de entregarlo al caller.
+
+La clave del caché de artistas usa el formato `"${type}_${id}"` (por ejemplo, `"musician_3"` o `"band_7"`) para evitar colisiones entre músicos y bandas que puedan compartir el mismo identificador numérico en la API.
+
+**Decisión sobre comentarios:**  
+`getComments()` no fue cacheado deliberadamente. Los comentarios son mutables: el usuario puede agregar uno nuevo desde la misma pantalla de detalle. Cachearlos implicaría mostrar una lista desactualizada inmediatamente después de una inserción exitosa, generando una inconsistencia visible en la UI.
+
+**Por qué el caché vive en el Singleton y no en el ViewModel:**  
+El ViewModel de detalle es destruido al ejecutar `navigateUp()`. Si el caché viviera en el ViewModel, se perdería en cada navegación. El `NetworkServiceAdapter` es un Singleton con el ciclo de vida de la aplicación, lo que garantiza que el caché persiste durante toda la sesión.
+
+---
+
+## 2. Guardia de datos en ViewModels de lista
+
+**Archivos modificados:** `AlbumsViewModel.kt`, `ArtistsViewModel.kt`
+
+**Problema identificado:**  
+En Navigation Component, al navegar de la pantalla de lista al detalle y volver, el Fragment de lista pasa por `onViewCreated()` nuevamente, invocando `refreshDataFromNetwork()` aunque el LiveData ya tuviera datos válidos. Esto generaba una llamada de red innecesaria cuyo resultado era idéntico al ya mostrado.
+
+**Solución implementada:**  
+Se agregó un parámetro `forceRefresh: Boolean = false` al método de carga de datos. Al inicio del método se evalúa la siguiente condición:
+
+```kotlin
+if (!forceRefresh && !data.value.isNullOrEmpty()) return
+```
+
+Si el LiveData ya contiene datos y no se solicitó una actualización explícita, el método retorna sin realizar ninguna operación de red.
+
+**Integración con flujos de actualización explícita:**  
+Los dos puntos donde el usuario puede solicitar datos frescos pasan `forceRefresh = true`:
+
+- **Swipe-to-refresh:** garantiza que el gesto del usuario siempre produzca una llamada de red real.
+- **Botón de reintento del Snackbar de error:** al reintentar luego de un fallo de red, se fuerza la actualización para no retornar vacío desde el estado previo del ViewModel.
+
+---
+
+## 3. DiffUtil en `CommentAdapter` y `ArtistAlbumAdapter`
+
+**Archivos modificados:** `CommentAdapter.kt`, `ArtistAlbumAdapter.kt`
+
+**Problema identificado:**  
+Ambos adaptadores usaban `notifyDataSetChanged()` para reflejar cambios en la lista. Este método invalida la totalidad del RecyclerView independientemente de cuántos ítems hayan cambiado, suprimiendo las animaciones de ítem y forzando el re-binding de todos los ViewHolder visibles, incluso los que no cambiaron.
+
+**Solución implementada:**  
+Se reemplazó `notifyDataSetChanged()` por `DiffUtil.calculateDiff()` en ambos adaptadores, implementando:
+
+- `areItemsTheSame()`: compara por `id` como identificador estable de cada entidad.
+- `areContentsTheSame()`: compara el contenido completo del objeto para detectar actualizaciones.
+
+**Impacto diferenciado por adaptador:**
+
+| Adaptador | Impacto |
+|---|---|
+| `CommentAdapter` | Al agregar un comentario, el nuevo ítem aparece con animación de inserción en lugar de redibujar toda la lista, confirmando visualmente al usuario que su acción fue exitosa. |
+| `ArtistAlbumAdapter` | Mantiene consistencia arquitectónica y evita redraws innecesarios si en el futuro la lista puede actualizarse dinámicamente. |
+
+---
+
+## 4. Consistencia en la configuración de Glide
+
+**Archivos modificados:** `ArtistAlbumAdapter.kt`, `AlbumDetailFragment.kt`, `ArtistDetailFragment.kt`
+
+**Problema identificado:**  
+`AlbumAdapter` y `ArtistAdapter` tenían Glide correctamente configurado con `placeholder`, `error` y `crossfade`. Sin embargo, tres puntos de carga de imágenes carecían de alguna de estas configuraciones:
+
+| Punto de carga | Configuración faltante |
+|---|---|
+| `ArtistAlbumAdapter` | `placeholder`, `error`, `crossfade` |
+| `AlbumDetailFragment` | `crossfade` |
+| `ArtistDetailFragment` | `error`, `crossfade` |
+
+**Solución implementada:**  
+Se aplicó la configuración completa y consistente de Glide en los tres puntos:
+
+- **`placeholder`:** imagen mostrada mientras la petición de red está en curso, evitando espacios en blanco visibles.
+- **`error`:** imagen de fallback cuando la URL es inválida, la red falla o Glide no puede decodificar el recurso.
+- **`crossfade`:** transición suave al momento en que la imagen real reemplaza al placeholder, mejorando la percepción de fluidez.
+
+---
+
+## Decisiones de no intervención
+
+| Área | Justificación |
+|---|---|
+| **Concurrencia (Volley + callbacks)** | El modelo funciona correctamente. Los callbacks de Volley se entregan en el hilo principal; `postValue()` maneja la entrega segura a observadores de LiveData sin condiciones de carrera. Migrar a corrutinas requeriría envolver Volley en `suspendCancellableCoroutine` y refactorizar todas las interfaces de repositorio y ViewModels, lo que constituye un refactor de arquitectura que no aporta mejora de rendimiento para la escala actual de la app. |
+| **`AlbumAdapter` y `ArtistAdapter`** | Ya utilizan DiffUtil y tienen Glide completamente configurado. Sin cambios necesarios. |
+| **`TrackAdapter`** | Usa `notifyDataSetChanged()` pero la lista de tracks se carga una única vez al abrir el detalle del álbum y nunca se actualiza durante el ciclo de vida de la pantalla. Introducir DiffUtil no aporta valor práctico medible. |
+| **Estructuras de datos (`ArrayMap`)** | No se identificaron `HashMap` en rutas críticas de rendimiento ni con colecciones de tamaño suficiente para que el overhead de `ArrayMap` sea relevante. Los mapas existentes son de configuración interna con pocas claves. |
+| **Parseo JSON, lógica de negocio, layouts, navegación** | Fuera del alcance de las optimizaciones y sin problemas funcionales identificados. |
+
 
 # -->  reporte del perfilamiento de la app
 
