@@ -169,7 +169,7 @@ Se aplicó la configuración completa y consistente de Glide en los tres puntos:
 | **Parseo JSON, lógica de negocio, layouts, navegación** | Fuera del alcance de las optimizaciones y sin problemas funcionales identificados. |
 
 
-# -->  reporte del perfilamiento de la app
+# REPORTE DEL PERFILAMIENTO DE LA APP
 ## Resultados
 **Xioami redmi note 13 pro API 34 **
 View Live version 1.5.0.
