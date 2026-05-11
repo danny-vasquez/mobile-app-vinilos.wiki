@@ -182,7 +182,7 @@ Kotlin allocations version 1.5.0.
 View Live version actual
 <img width="1174" height="522" alt="image" src="https://github.com/user-attachments/assets/802477ac-daac-4227-a77d-798882c965b8" />
 
-**Samsung A16 API 36 **
+**Samsung A16 API 36**
 
 View Live version 1.5.0.
 <img width="1149" height="528" alt="image" src="https://github.com/user-attachments/assets/7803a419-13c9-4575-88c9-aa3a18eeb7cf" />
@@ -194,8 +194,9 @@ View Live version actual
 <img width="1157" height="494" alt="image" src="https://github.com/user-attachments/assets/586e106b-d331-4fa1-a7a8-388d1e3cc2af" />
 
 
-**Samsung A15 API 36 **
-View Live version 1.5.0.
+**Samsung A15 API 36**
+
+View Live version 1.5.0
 <img width="717" height="505" alt="image" src="https://github.com/user-attachments/assets/8e925085-b731-4e09-bed7-03dfceab9ca1" />
 View Live version actual
 <img width="1050" height="667" alt="image" src="https://github.com/user-attachments/assets/92351741-3129-4bec-af18-b97aa2ec7d50" />
