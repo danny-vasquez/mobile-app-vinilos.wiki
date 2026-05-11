@@ -467,79 +467,40 @@ Framework oficial de Android para pruebas de UI instrumentadas (end-to-end).
 
 Compatibilidad de emulador -> Espresso requiere API 34 (Android 14) o inferior. Las versiones API 35+ bloquean el acceso por reflexión a InputManager.getInstance() que Espresso usa para inyectar eventos táctiles. En el ejemplo se hizo con un Pixel 4 API 34.
 
-Casos de prueba Listado de artistas 
+## ArtistsListE2ETest — Lista de artistas
 
-ArtistsListE2ETest — Lista de artistas
-
-#	Caso de prueba	Resultado esperado
-1	artistsListIsDisplayed	El RecyclerView de artistas es visible al iniciar la pantalla
-
-2	artistsAreLoadedSuccessfully	Se muestra al menos un artista después de cargar
-
-3	progressBarIsHiddenAfterLoad	El indicador de carga desaparece tras recibir datos
-
-4	swipeRefreshIsDisplayed	El componente SwipeRefreshLayout es visible en pantalla
-
-5	emptyViewIsHiddenWhenArtistsExist	El mensaje de lista vacía no es visible cuando hay artistas
-
-6	clickingFirstArtistNavigatesToDetail	Al tocar el primer artista se navega a la pantalla de detalle
-
-<img width="1830" height="472" alt="image" src="https://github.com/user-attachments/assets/31031283-d3e6-4364-9724-bc154a370ba3" />
-
-ArtistsViewModelTest — Modelo y lógica de artistas
-
-#	Caso de prueba	Resultado esperado
-1	artist stores correct values	El modelo Artist almacena id, nombre, imagen, descripción y fecha correctamente
-
-2	artists with same data are equal	Dos objetos Artist con los mismos datos son iguales
-
-3	artists with different id are not equal	Artistas con id distinto no son iguales
-
-4	artists with different name are not equal	Artistas con nombre distinto no son iguales
-
-5	formatDate parses ISO date to readable format	Convierte "1948-07-16T05:00:00.000Z" a "16 jul. 1948"
-
-6	formatDate returns original value when input is invalid	Una fecha inválida retorna el texto original sin lanzar excepción
-
-7	formatDate returns empty string when input is empty	Entrada vacía retorna cadena vacía
-
-8	formatDate handles december	El mes de diciembre se formatea correctamente en español
-
-9	all artists in list have positive id	Todos los artistas de una lista tienen id > 0
-
-10	no artist in list has blank name	Ningún artista tiene nombre en blanco
-
-11	filter by name returns correct result	Filtrar por nombre devuelve únicamente el artista correcto
-
-12	sorted list is alphabetical	La lista ordenada sigue el orden alfabético por nombre
-
-13	empty list has size zero	Una lista vacía tiene tamaño 0
-
-14	empty list isEmpty is true	isEmpty() retorna true en lista vacía
-
-15	non empty list isEmpty is false	isEmpty() retorna false cuando hay artistas
-
-16	empty list triggers empty view logic	La lógica del empty state se activa con lista vacía
-
-17	non empty list triggers recycler visible logic	La lógica del RecyclerView se activa con datos presentes
-
-18	empty view hidden on error regardless of list state	El empty view se oculta cuando hay un mensaje de error
-
-19	error message for no connection is not blank	El mensaje "Sin conexión a internet" no está vacío
-
-20	error message for server error is not blank	El mensaje de error 500 no está vacío
-
-21	error message for not found is not blank	El mensaje de error 404 no está vacío
-
-22	artist with empty birthDate is valid	Un artista sin fecha de nacimiento es un objeto válido
-
-23	artist with empty image is valid	Un artista sin imagen es un objeto válido
-
-<img width="1381" height="710" alt="image" src="https://github.com/user-attachments/assets/fa293bd5-0548-4f5b-96f5-78da39b12c58" />
-
-Total: 29 casos de prueba (6 E2E + 23 unitarios)
-
+| # | Caso de prueba | Resultado esperado |
+|---|---|---|
+| 1 | `artistsListIsDisplayed` | El RecyclerView de artistas es visible al navegar a la pestaña de artistas |
+| 2 | `artistsAreLoadedSuccessfully` | Se muestra al menos un artista después de cargar |
+| 3 | `progressBarIsHiddenAfterLoading` | El indicador de carga desaparece tras recibir datos |
+| 4 | `emptyViewIsHiddenWhenArtistsExist` | El mensaje de lista vacía no es visible cuando hay artistas |
+| 5 | `clickingFirstArtistNavigatesToDetail` | Al tocar el primer artista se navega a la pantalla de detalle |
 Configuración técnica
+
+<img width="1339" height="391" alt="image" src="https://github.com/user-attachments/assets/6d1a6b2e-c745-4029-9be6-eaf11e7f3604" />
+
+## ArtistDetailE2ETest — Detalle de artista
+
+| # | Caso de prueba | Resultado esperado |
+|---|---|---|
+| 1 | `artistDetailScrollViewIsDisplayed` | El contenido del detalle es visible tras cargar |
+| 2 | `artistNameIsDisplayedAndNotEmpty` | El nombre del artista es visible y no está vacío |
+| 3 | `artistDateIsDisplayed` | La fecha del artista es visible |
+| 4 | `artistDescriptionIsDisplayed` | La descripción del artista es visible |
+| 5 | `artistImageIsDisplayed` | La imagen del artista es visible |
+| 6 | `progressBarIsHiddenAfterLoading` | El indicador de carga desaparece tras recibir los datos del artista |
+
+<img width="1283" height="397" alt="image" src="https://github.com/user-attachments/assets/aed17187-9866-4ed4-985f-fdd55fda7b90" />
+
+## CommentE2ETest — Comentarios en álbum
+
+| # | Caso de prueba | Resultado esperado |
+|---|---|---|
+| 1 | `testAddCommentFlow` | Al completar todos los campos del formulario y guardar, se muestra el mensaje de éxito |
+| 2 | `testAddCommentValidation` | Al intentar guardar con el formulario vacío, se muestra el mensaje de error de campos obligatorios |
+
+<img width="1283" height="387" alt="image" src="https://github.com/user-attachments/assets/0c854e96-d010-4d4d-be4c-41cb8591d45e" />
 
 Sincronización de red (IdlingResource)
 
