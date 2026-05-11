@@ -1,4 +1,4 @@
-# --> HUs a desarrollar
+# HUs A DESARROLLAR
 
 | ID   | Historia de Usuario                     |
 |------|----------------------------------------|
@@ -6,7 +6,7 @@
 | HU04 | Consultar información detallada de un artista |
 | HU09 | Comentar un álbum |
 
-# --> Diseño arquitectónico
+# DISEÑO ARQUITECTÓNICO
 
 **Diagrama de paquetes:**
 <img width="1047" height="802" alt="image" src="https://github.com/user-attachments/assets/f56ab7ca-4fc9-40c7-bec7-1c0bc7004da7" />
