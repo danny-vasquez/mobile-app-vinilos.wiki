@@ -57,7 +57,7 @@ En conclusión, la iteración 1 tuvo una velocidad estable y acorde con la capac
 
 <img width="1400" height="1000" alt="velocidad" src="https://github.com/user-attachments/assets/09ec31d2-418b-4fab-bc7a-2b56857f3c7a" />
 
-# Micro-optimizaciones realizadas
+# MICRO-OPTIMIZACIONES REALIZADAS
 
 Se realizó un análisis de la arquitectura actual de la aplicación antes de aplicar cualquier cambio, evaluando cuatro áreas: concurrencia, caché en memoria, estructuras de datos y carga de imágenes. A continuación se documentan las decisiones técnicas tomadas y su justificación.
 
