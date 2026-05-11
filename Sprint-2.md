@@ -170,6 +170,282 @@ Se aplicó la configuración completa y consistente de Glide en los tres puntos:
 
 
 # -->  reporte del perfilamiento de la app
+## Resultados
+**Xioami redmi note 13 pro API 34 **
+View Live version 1.5.0.
+<img width="1158" height="940" alt="image" src="https://github.com/user-attachments/assets/86b1e32c-e699-488f-84a2-4ee20ee7b422" />
+View Live version actual
+<img width="1172" height="1039" alt="image" src="https://github.com/user-attachments/assets/0dfa4b83-ea1b-4f66-85ff-bb466ddc2bba" />
+Kotlin allocations version 1.5.0.
+<img width="1175" height="557" alt="image" src="https://github.com/user-attachments/assets/22212a58-0699-485e-8cb2-ed3f457fcd02" />
+View Live version actual
+<img width="1174" height="522" alt="image" src="https://github.com/user-attachments/assets/802477ac-daac-4227-a77d-798882c965b8" />
+
+**Samsung A16 API 36 **
+View Live version 1.5.0.
+<img width="1149" height="528" alt="image" src="https://github.com/user-attachments/assets/7803a419-13c9-4575-88c9-aa3a18eeb7cf" />
+View Live version actual
+<img width="1157" height="574" alt="image" src="https://github.com/user-attachments/assets/daa9ab86-08df-4d66-a76d-e6d15e979146" />
+Kotlin allocations version 1.5.0.
+<img width="1157" height="497" alt="image" src="https://github.com/user-attachments/assets/77a1c7d6-1c8e-474d-9512-45854bb8cb96" />
+View Live version actual
+<img width="1157" height="494" alt="image" src="https://github.com/user-attachments/assets/586e106b-d331-4fa1-a7a8-388d1e3cc2af" />
+
+# Análisis de perfilación y microoptimizaciones de la aplicación Android
+
+## Contexto general
+
+Se realizó una comparación entre dos versiones de la aplicación en dos dispositivos distintos:
+
+- **Dispositivo 1:** API 34
+- **Dispositivo 2:** API 36
+
+Las pruebas se ejecutaron utilizando:
+
+- Live View Telemetry
+- Kotlin/Java Allocations
+- Memory Profiler
+- CPU Profiler
+
+El objetivo fue identificar diferencias de rendimiento entre la versión anterior y la nueva, enfocándose en:
+
+- Consumo de memoria
+- Comportamiento del CPU
+- Gestión de objetos y allocations
+- Estabilidad del heap
+- Posibles microoptimizaciones
+
+---
+
+# 1. Análisis general del comportamiento
+
+## 1.1 Uso de CPU
+
+En ambas versiones y dispositivos se observa:
+
+- Un comportamiento relativamente estable del CPU.
+- Picos periódicos asociados principalmente al:
+  - `RenderThread`
+  - tareas asincrónicas
+  - procesamiento gráfico.
+
+Sin embargo, en la versión nueva:
+
+- Los picos son más controlados.
+- Hay menor variabilidad brusca.
+- El renderizado parece más uniforme.
+
+### Hallazgo importante
+
+No se evidencian bloqueos graves del hilo principal (`MainActivity`) ni saturaciones prolongadas del CPU.
+
+Esto indica que:
+
+- La UI mantiene capacidad de respuesta.
+- No existen operaciones pesadas continuas en el hilo principal.
+- El manejo de tareas en background es aceptable.
+
+---
+
+# 2. Análisis de memoria — API 34
+
+## 2.1 Live Memory View
+
+En las primeras imágenes (API 34):
+
+### Versión anterior
+
+Se observa:
+
+- Incremento progresivo de memoria.
+- Saltos abruptos entre los segundos 7 y 10.
+- Consumo total cercano a:
+  - ~230 MB.
+
+La memoria gráfica (`Graphics`) y nativa (`Native`) ocupan una proporción importante.
+
+### Versión nueva
+
+La nueva versión presenta:
+
+- Mayor estabilidad del heap.
+- Menor crecimiento sostenido.
+- Liberación de memoria más consistente.
+- Disminución gradual después de ciertos eventos.
+
+Esto sugiere:
+
+- Mejor manejo del ciclo de vida.
+- Reducción de objetos retenidos.
+- Mejor comportamiento del Garbage Collector.
+
+---
+
+## 2.2 Kotlin/Java Allocations
+
+### Versión anterior
+
+Se detecta:
+
+- Alta cantidad de allocations:
+  - ~129 mil objetos.
+- Elevada presencia de:
+  - `Object[]`
+  - `String`
+  - `byte[]`
+
+Esto puede indicar:
+
+- Creación frecuente de colecciones temporales.
+- Conversión innecesaria de strings.
+- Re-renderizados repetitivos.
+- Serialización/deserialización excesiva.
+
+---
+
+### Versión nueva
+
+Aunque sigue existiendo alta asignación de memoria:
+
+- El número de deallocations aumenta.
+- El heap se estabiliza más rápido.
+- Se observa mejor reutilización de memoria.
+
+Esto indica:
+
+- Optimización parcial de estructuras temporales.
+- Menor retención accidental de objetos.
+- Mejor limpieza del heap.
+
+---
+
+# 3. Análisis de memoria — API 36
+
+En el dispositivo con API 36 el comportamiento mejora aún más.
+
+## 3.1 Estabilidad del heap
+
+La nueva versión muestra:
+
+- Curvas más uniformes.
+- Menos crecimiento acumulativo.
+- Menor fragmentación aparente.
+- Liberaciones más agresivas del GC.
+
+Esto probablemente se debe a:
+
+- Mejoras internas de ART en Android 15/API 36.
+- Gestión más eficiente del heap nativo.
+- Mejor optimización de RenderThread.
+
+---
+
+## 3.2 Comparación visual
+
+### Versión anterior
+
+Presenta:
+
+- Variaciones frecuentes.
+- Más ruido en el heap.
+- Picos abruptos durante navegación/render.
+
+### Versión nueva
+
+Presenta:
+
+- Heap más plano.
+- Menor presión de memoria.
+- Reducción visible en uso gráfico.
+- Menor oscilación del componente Native.
+
+---
+
+# 4. Hallazgos técnicos importantes
+
+## 4.1 RenderThread dominante
+
+En ambos dispositivos aparece constantemente:
+
+- `RenderThread`
+
+Esto indica que gran parte del costo está en:
+
+- Renderizado UI
+- Dibujado de componentes
+- Invalidaciones frecuentes
+- Recomposición/re-renderizado
+
+---
+
+## 4.2 Alto uso de memoria gráfica
+
+La categoría `Graphics` consume una gran proporción del heap.
+
+Posibles causas:
+
+- Imágenes grandes.
+- Recursos no reciclados.
+- Overdraw.
+- Uso excesivo de composables/views complejas.
+- Renderizado innecesario.
+
+---
+
+## 4.3 Allocations frecuentes de String y Object[]
+
+Esto suele indicar:
+
+- Creación reiterativa de listas.
+- Uso excesivo de `.map`, `.filter`, `.copy`.
+- Strings concatenados repetidamente.
+- Re-renderizados de adapters/composables.
+
+---
+
+# 6. Comparación global entre versiones
+
+| Métrica | Versión anterior | Versión nueva |
+|---|---|---|
+| Estabilidad de memoria | Media | Alta |
+| Picos de CPU | Más frecuentes | Más controlados |
+| Allocations | Altas | Moderadas |
+| Liberación de memoria | Irregular | Más eficiente |
+| RenderThread | Más activo | Más estable |
+| Heap gráfico | Más variable | Más uniforme |
+| Riesgo de GC frecuente | Mayor | Menor |
+| Fluidez esperada | Media | Mejorada |
+
+---
+
+# 7. Conclusión general
+
+La nueva versión de la aplicación presenta mejoras claras respecto a la anterior en ambos dispositivos:
+
+- Mejor estabilidad del heap.
+- Menor presión de memoria.
+- Comportamiento más uniforme del CPU.
+- Mejor liberación de objetos.
+- Menor crecimiento acumulativo del uso de memoria.
+
+No se observan fugas graves de memoria ni bloqueos críticos del hilo principal, lo que indica una arquitectura relativamente estable.
+
+Sin embargo, todavía existen oportunidades importantes de microoptimización relacionadas con:
+
+- Renderizado UI.
+- Uso de memoria gráfica.
+- Allocations temporales.
+- Reutilización de objetos.
+- Recomposición/renderizado innecesario.
+
+Las optimizaciones futuras deberían enfocarse principalmente en:
+
+1. Reducir trabajo del `RenderThread`.
+2. Minimizar allocations frecuentes.
+3. Optimizar imágenes y recursos gráficos.
+4. Mejorar estabilidad del heap en navegación prolongada.
+
+En términos generales, la evolución entre versiones es positiva y demuestra una mejora real en eficiencia y comportamiento de memoria, especialmente visible en el dispositivo con API 36.
 
 # --> Estrategia de Pruebas
 
