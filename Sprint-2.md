@@ -462,57 +462,91 @@ Framework oficial de Android para pruebas de UI instrumentadas (end-to-end).
 Espresso requiere **API 34 (Android 14)** o inferior. Las versiones API 35+ bloquean el acceso por reflexión a `InputManager.getInstance()` que Espresso usa para inyectar eventos táctiles. En el ejemplo se hizo con un Pixel 4 API 34.
 
 **Casos de prueba**
+Espresso (androidx.test.espresso:espresso-core:3.6.1)
+Framework oficial de Android para pruebas de UI instrumentadas (end-to-end).
 
-**AlbumsListE2ETest — Lista de álbumes**
+Compatibilidad de emulador -> Espresso requiere API 34 (Android 14) o inferior. Las versiones API 35+ bloquean el acceso por reflexión a InputManager.getInstance() que Espresso usa para inyectar eventos táctiles. En el ejemplo se hizo con un Pixel 4 API 34.
 
-| # | Caso de prueba | Resultado esperado |
-|---|---|---|
-| 1 | `albumsListIsDisplayed` | El RecyclerView de álbumes es visible al iniciar la app |
-| 2 | `albumsAreLoadedSuccessfully` | Se muestra al menos un álbum después de cargar |
-| 3 | `progressBarIsHiddenAfterLoading` | El indicador de carga desaparece tras recibir datos |
-| 4 | `emptyViewIsHiddenWhenAlbumsExist` | El mensaje de lista vacía no es visible cuando hay álbumes |
-| 5 | `clickingFirstAlbumNavigatesToDetail` | Al tocar el primer álbum se navega a la pantalla de detalle |
-<img width="1356" height="423" alt="image" src="https://github.com/user-attachments/assets/9ae428c7-e5c1-454a-be7f-d773554a5a7b" />
+Casos de prueba Listado de artistas 
 
-**AlbumDetailE2ETest — Detalle de álbum**
+ArtistsListE2ETest — Lista de artistas
 
-| # | Caso de prueba | Resultado esperado |
-|---|---|---|
-| 1 | `albumDetailScrollViewIsDisplayed` | El contenido del detalle es visible |
-| 2 | `albumNameIsDisplayedAndNotEmpty` | El nombre del álbum se muestra con texto |
-| 3 | `albumGenreIsDisplayed` | El género es visible |
-| 4 | `albumReleaseDateIsDisplayed` | La fecha de lanzamiento es visible |
-| 5 | `albumRecordLabelIsDisplayed` | El sello discográfico es visible |
-| 6 | `albumDescriptionIsDisplayed` | La descripción es visible |
-| 7 | `albumCoverIsDisplayed` | La portada del álbum es visible |
-| 8 | `progressBarIsHiddenAfterLoading` | El indicador de carga desaparece tras recibir datos |
-<img width="1447" height="370" alt="image" src="https://github.com/user-attachments/assets/b6f437ff-7c5d-4eb8-9572-47f8d1466835" />
+#	Caso de prueba	Resultado esperado
+1	artistsListIsDisplayed	El RecyclerView de artistas es visible al iniciar la pantalla
 
-**commentE2ETest/CommentModelTest— Comentar un album**
+2	artistsAreLoadedSuccessfully	Se muestra al menos un artista después de cargar
 
-| # | Caso de prueba | Resultado esperado |
-|---|---|---|
-| 1 | `comment data class holds expected values` | Los datos (id, descripción, calificación, collectorId y nombre) se almacenan correctamente en el modelo. |
-| 2 | `can update collectorName` | El campo collectorName es mutable y permite ser actualizado tras la creación del objeto (necesario para el cruce de datos). |
-| 3 | `two comments with same data are equal` | La lógica de comparación de objetos funciona correctamente para la gestión de listas en el adaptador. |
-| 4 | `testAddCommentFlow` | (E2E) El usuario puede navegar al detalle, abrir el diálogo, llenar los datos, calificar y ver el mensaje de éxito "Comentario agregado exitosamente". |
-| 5| `testAddCommentFlow` | (E2E) Si el usuario intenta guardar el comentario con campos vacíos, se muestra el error "Por favor complete todos los campos". |
-<img width="1757" height="326" alt="image" src="https://github.com/user-attachments/assets/26f2c3bc-8bce-4cbc-8a11-67fe5ea03a77" />
-<img width="1463" height="324" alt="image" src="https://github.com/user-attachments/assets/9c82a8c8-708f-49d2-a561-444999156530" />
+3	progressBarIsHiddenAfterLoad	El indicador de carga desaparece tras recibir datos
 
+4	swipeRefreshIsDisplayed	El componente SwipeRefreshLayout es visible en pantalla
 
-**Total: 16 casos de prueba**
+5	emptyViewIsHiddenWhenArtistsExist	El mensaje de lista vacía no es visible cuando hay artistas
 
-**Configuración técnica**
+6	clickingFirstArtistNavigatesToDetail	Al tocar el primer artista se navega a la pantalla de detalle
 
-**Sincronización de red (IdlingResource)**
+<img width="1830" height="472" alt="image" src="https://github.com/user-attachments/assets/31031283-d3e6-4364-9724-bc154a370ba3" />
 
-La app usa Volley para llamadas HTTP asíncronas. Para que Espresso espere a que las respuestas lleguen antes de verificar la UI, se implementó un `CountingIdlingResource` en `EspressoIdlingResource.kt` integrado al `NetworkServiceAdapter`.
+ArtistsViewModelTest — Modelo y lógica de artistas
 
-```
-NetworkServiceAdapter.getAlbums() / getAlbum()
+#	Caso de prueba	Resultado esperado
+1	artist stores correct values	El modelo Artist almacena id, nombre, imagen, descripción y fecha correctamente
+
+2	artists with same data are equal	Dos objetos Artist con los mismos datos son iguales
+
+3	artists with different id are not equal	Artistas con id distinto no son iguales
+
+4	artists with different name are not equal	Artistas con nombre distinto no son iguales
+
+5	formatDate parses ISO date to readable format	Convierte "1948-07-16T05:00:00.000Z" a "16 jul. 1948"
+
+6	formatDate returns original value when input is invalid	Una fecha inválida retorna el texto original sin lanzar excepción
+
+7	formatDate returns empty string when input is empty	Entrada vacía retorna cadena vacía
+
+8	formatDate handles december	El mes de diciembre se formatea correctamente en español
+
+9	all artists in list have positive id	Todos los artistas de una lista tienen id > 0
+
+10	no artist in list has blank name	Ningún artista tiene nombre en blanco
+
+11	filter by name returns correct result	Filtrar por nombre devuelve únicamente el artista correcto
+
+12	sorted list is alphabetical	La lista ordenada sigue el orden alfabético por nombre
+
+13	empty list has size zero	Una lista vacía tiene tamaño 0
+
+14	empty list isEmpty is true	isEmpty() retorna true en lista vacía
+
+15	non empty list isEmpty is false	isEmpty() retorna false cuando hay artistas
+
+16	empty list triggers empty view logic	La lógica del empty state se activa con lista vacía
+
+17	non empty list triggers recycler visible logic	La lógica del RecyclerView se activa con datos presentes
+
+18	empty view hidden on error regardless of list state	El empty view se oculta cuando hay un mensaje de error
+
+19	error message for no connection is not blank	El mensaje "Sin conexión a internet" no está vacío
+
+20	error message for server error is not blank	El mensaje de error 500 no está vacío
+
+21	error message for not found is not blank	El mensaje de error 404 no está vacío
+
+22	artist with empty birthDate is valid	Un artista sin fecha de nacimiento es un objeto válido
+
+23	artist with empty image is valid	Un artista sin imagen es un objeto válido
+
+<img width="1381" height="710" alt="image" src="https://github.com/user-attachments/assets/fa293bd5-0548-4f5b-96f5-78da39b12c58" />
+
+Total: 29 casos de prueba (6 E2E + 23 unitarios)
+
+Configuración técnica
+
+Sincronización de red (IdlingResource)
+
+La app usa Volley para llamadas HTTP asíncronas. Para que Espresso espere a que las respuestas lleguen antes de verificar la UI, se implementó un CountingIdlingResource en EspressoIdlingResource.kt integrado al NetworkServiceAdapter.
+
+NetworkServiceAdapter.getArtists()
   │── increment()  ← antes de enviar la petición
   └── decrement()  ← al recibir respuesta o error
-```
+Los tests registran el IdlingResource en @Before y lo desregistran en @After.
 
-Los tests registran el IdlingResource en `@Before` y lo desregistran en `@After`.
