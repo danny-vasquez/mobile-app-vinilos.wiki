@@ -403,7 +403,7 @@ Esto suele indicar:
 
 ---
 
-# 6. Comparación global entre versiones
+# 5. Comparación global entre versiones
 
 | Métrica | Versión anterior | Versión nueva |
 |---|---|---|
@@ -418,7 +418,7 @@ Esto suele indicar:
 
 ---
 
-# 7. Conclusión general
+# 6. Conclusión general
 
 La nueva versión de la aplicación presenta mejoras claras respecto a la anterior en ambos dispositivos:
 
