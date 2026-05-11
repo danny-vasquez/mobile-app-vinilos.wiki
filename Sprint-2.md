@@ -212,6 +212,7 @@ Se realizó una comparación entre dos versiones de la aplicación en dos dispos
 
 - **Dispositivo 1:** API 34
 - **Dispositivo 2:** API 36
+- **Dispositivo 2:** API 36
 
 Las pruebas se ejecutaron utilizando:
 
