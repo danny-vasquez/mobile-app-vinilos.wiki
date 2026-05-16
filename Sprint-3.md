@@ -461,6 +461,11 @@ Las optimizaciones futuras deberían enfocarse principalmente en:
 
 En términos generales, la evolución entre versiones es positiva y demuestra una mejora real en eficiencia y comportamiento de memoria, especialmente visible en el dispositivo con API 36.
 
+---
+
+# ANÁLISIS DE ACCESIBILIDAD
+
+---
 # ESTRATEGIA DE PRUEBAS
 
 link documento estrategia de pruebas: [link-estrategia](https://uniandes-my.sharepoint.com/:w:/g/personal/al_ospinar1_uniandes_edu_co/IQDX3wrqILL0Tbf7XbAILSWcAb-ynSK4P8ZQfzPrl-w0n7c?e=zShWHs)
