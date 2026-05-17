@@ -496,38 +496,39 @@ Framework oficial de Android para pruebas de UI instrumentadas (end-to-end).
 
 Compatibilidad de emulador -> Espresso requiere API 34 (Android 14) o inferior. Las versiones API 35+ bloquean el acceso por reflexión a InputManager.getInstance() que Espresso usa para inyectar eventos táctiles. En el ejemplo se hizo con un Pixel 4 API 34.
 
-## ArtistsListE2ETest — Lista de artistas
+## HU07 — CreateAlbumE2ETest: Crear un álbum
 
 | # | Caso de prueba | Resultado esperado |
 |---|---|---|
-| 1 | `artistsListIsDisplayed` | El RecyclerView de artistas es visible al navegar a la pestaña de artistas |
-| 2 | `artistsAreLoadedSuccessfully` | Se muestra al menos un artista después de cargar |
-| 3 | `progressBarIsHiddenAfterLoading` | El indicador de carga desaparece tras recibir datos |
-| 4 | `emptyViewIsHiddenWhenArtistsExist` | El mensaje de lista vacía no es visible cuando hay artistas |
-| 5 | `clickingFirstArtistNavigatesToDetail` | Al tocar el primer artista se navega a la pantalla de detalle |
-Configuración técnica
+| 1 | `createAlbumFormIsDisplayed` | El formulario de creación se muestra con todos sus campos: nombre, portada, fecha de lanzamiento, género, sello discográfico, descripción y botón guardar |
+| 2 | `createAlbumFlow` | Al completar todos los campos con datos válidos y guardar, se navega de vuelta a la lista de álbumes |
+| 3 | `createAlbumValidationEmptyName` | Al intentar guardar sin nombre, se muestra el error en el campo nombre y el formulario permanece visible |
+| 4 | `createAlbumValidationInvalidCoverUrl` | Al ingresar una URL de portada sin el prefijo `http://` o `https://`, se muestra el error en el campo portada y el formulario permanece visible |
+| 5 | `createAlbumValidationEmptyDate` | Al intentar guardar sin seleccionar fecha de lanzamiento, se muestra el error en el campo fecha y el formulario permanece visible |
+
 
 <img width="1171" height="327" alt="image" src="https://github.com/user-attachments/assets/6df6087f-36a6-4b25-86a8-2f20334d36c8" />
 
-## ArtistDetailE2ETest — Detalle de artista
+## HU08 — AddTrackE2ETest: Asociar tracks a un álbum
 
 | # | Caso de prueba | Resultado esperado |
 |---|---|---|
-| 1 | `artistDetailScrollViewIsDisplayed` | El contenido del detalle es visible tras cargar |
-| 2 | `artistNameIsDisplayedAndNotEmpty` | El nombre del artista es visible y no está vacío |
-| 3 | `artistDateIsDisplayed` | La fecha del artista es visible |
-| 4 | `artistDescriptionIsDisplayed` | La descripción del artista es visible |
-| 5 | `artistImageIsDisplayed` | La imagen del artista es visible |
-| 6 | `progressBarIsHiddenAfterLoading` | El indicador de carga desaparece tras recibir los datos del artista |
+| 1 | `addTrackFormIsDisplayed` | El formulario para agregar track se muestra con los campos nombre, duración y botón guardar |
+| 2 | `addTrackFlow` | Al ingresar nombre y duración con formato válido y guardar, se navega de vuelta al detalle del álbum |
+| 3 | `addTrackValidationEmptyName` | Al intentar guardar sin nombre, se muestra el error en el campo nombre y el formulario permanece visible |
+| 4 | `addTrackValidationInvalidDuration` | Al ingresar una duración con formato inválido (no cumple `MM:SS` o `HH:MM:SS`), se muestra el error en el campo duración y el formulario permanece visible |
 
 <img width="1219" height="330" alt="image" src="https://github.com/user-attachments/assets/02ba10c2-2766-4d47-88a9-48c05eb622ed" />
 
-## CommentE2ETest — Comentarios en álbum
+## HU11 — AddCollectorAlbumE2ETest: Agregar álbum a coleccionista
 
 | # | Caso de prueba | Resultado esperado |
 |---|---|---|
-| 1 | `testAddCommentFlow` | Al completar todos los campos del formulario y guardar, se muestra el mensaje de éxito |
-| 2 | `testAddCommentValidation` | Al intentar guardar con el formulario vacío, se muestra el mensaje de error de campos obligatorios |
+| 1 | `addCollectorAlbumFormIsDisplayed` | El formulario de asociación se muestra con los campos coleccionista, precio, estado y botón guardar |
+| 2 | `addCollectorAlbumFlow` | Al seleccionar un coleccionista, ingresar precio y estado válidos y guardar, se navega de vuelta al detalle del álbum |
+| 3 | `addCollectorAlbumValidationNoCollector` | Al intentar guardar sin seleccionar coleccionista, se muestra el error en el campo coleccionista |
+| 4 | `addCollectorAlbumValidationNoPrice` | Al intentar guardar sin ingresar precio, se muestra el error en el campo precio |
+| 5 | `progressBarIsHiddenAfterCollectorsLoad` | Una vez que la lista de coleccionistas termina de cargar, el indicador de progreso no es visible |
 
 <img width="1184" height="349" alt="image" src="https://github.com/user-attachments/assets/93be7d18-9a2a-4faa-85c9-bf95a2a14188" />
 
