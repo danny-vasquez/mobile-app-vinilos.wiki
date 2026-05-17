@@ -496,7 +496,7 @@ Framework oficial de Android para pruebas de UI instrumentadas (end-to-end).
 
 Compatibilidad de emulador -> Espresso requiere API 34 (Android 14) o inferior. Las versiones API 35+ bloquean el acceso por reflexión a InputManager.getInstance() que Espresso usa para inyectar eventos táctiles. En el ejemplo se hizo con un Pixel 4 API 34.
 
-## HU07 — CreateAlbumE2ETest: Crear un álbum
+## HU07-CreateAlbumE2ETest: Crear un álbum
 
 | # | Caso de prueba | Resultado esperado |
 |---|---|---|
@@ -509,7 +509,7 @@ Compatibilidad de emulador -> Espresso requiere API 34 (Android 14) o inferior. 
 
 <img width="1171" height="327" alt="image" src="https://github.com/user-attachments/assets/6df6087f-36a6-4b25-86a8-2f20334d36c8" />
 
-## HU08 — AddTrackE2ETest: Asociar tracks a un álbum
+## HU08-AddTrackE2ETest: Asociar tracks a un álbum
 
 | # | Caso de prueba | Resultado esperado |
 |---|---|---|
@@ -520,7 +520,7 @@ Compatibilidad de emulador -> Espresso requiere API 34 (Android 14) o inferior. 
 
 <img width="1219" height="330" alt="image" src="https://github.com/user-attachments/assets/02ba10c2-2766-4d47-88a9-48c05eb622ed" />
 
-## HU11 — AddCollectorAlbumE2ETest: Agregar álbum a coleccionista
+## HU11-AddCollectorAlbumE2ETest: Agregar álbum a coleccionista
 
 | # | Caso de prueba | Resultado esperado |
 |---|---|---|
