@@ -28,20 +28,20 @@ para una visualizacion mas clara adjunto archivo de diagramacion.
 [Diagramas_Sprint3.drawio](https://github.com/user-attachments/files/27904522/Diagramas_Sprint3.drawio)
 
 
-**Reflexión de la estimación – Iteración 3**
 
-Durante la iteración 3, el equipo trabajó en tres Historias de Usuario orientadas a la gestión activa de contenido dentro de la aplicación: creación de álbumes, asociación de tracks y vinculación de álbumes a coleccionistas. La planeación inicial contempló un total de 13 puntos de historia, distribuidos en la HU07 con 5 puntos, la HU08 con 3 puntos y la HU11 con 5 puntos.
+# Reflexión de la estimación – Iteración 2
+
+Durante la iteración 2, el equipo trabajó en tres Historias de Usuario orientadas a la gestión activa de contenido dentro de la aplicación: creación de álbumes, asociación de tracks y vinculación de álbumes a coleccionistas. La planeación inicial contempló un total de 13 puntos de historia, distribuidos en la HU07 con 5 puntos, la HU08 con 3 puntos y la HU11 con 5 puntos.
 
 El sprint tuvo una duración de 2 semanas y contó con la participación de 4 integrantes del equipo. Al finalizar la iteración, las tres historias fueron completadas exitosamente, logrando cumplir el 100% de los objetivos definidos para el sprint.
 
-La estimación resultó apropiada en términos generales, aunque la HU07 y la HU11 demandaron una atención particular en la validación de formularios y en el manejo de respuestas de la API para operaciones de escritura (POST), lo que implicó un esfuerzo ligeramente mayor al anticipado en las pruebas de integración. Sin embargo, este esfuerzo se compensó gracias a la infraestructura de red y de repositorio ya establecida en sprints anteriores, que facilitó la extensión de NetworkServiceAdapter y la incorporación de CollectorRepository sin necesidad de rediseñar la arquitectura base.
+La estimación resultó apropiada en términos generales, aunque la HU07 y la HU11 demandaron una atención particular en la validación de formularios y en el manejo de respuestas de la API para operaciones de escritura (POST), lo que implicó un esfuerzo ligeramente mayor al anticipado en las pruebas de integración. Sin embargo, este esfuerzo se compensó gracias a la infraestructura de red y de repositorio ya establecida en el sprint anterior, que facilitó la extensión de `NetworkServiceAdapter` y la incorporación de `CollectorRepository` sin necesidad de rediseñar la arquitectura base.
 
-Uno de los aspectos positivos identificados fue la solidez de la arquitectura MVVM construida en iteraciones previas: agregar AddAlbumViewModel y CollectorViewModel siguió un patrón claro y conocido por todo el equipo, lo que redujo la curva de aprendizaje y aceleró el desarrollo. Asimismo, la separación entre interfaces de repositorio e implementaciones permitió avanzar en paralelo sobre distintas HUs sin generar conflictos de integración.
+Uno de los aspectos positivos identificados fue la solidez de la arquitectura MVVM construida en la iteración previa: agregar `AddAlbumViewModel` y `CollectorViewModel` siguió un patrón claro y conocido por todo el equipo, lo que redujo la curva de aprendizaje y aceleró el desarrollo. Asimismo, la separación entre interfaces de repositorio e implementaciones permitió avanzar en paralelo sobre distintas HUs sin generar conflictos de integración.
 
 Como oportunidad de mejora, el equipo identifica que las historias de usuario que involucran flujos de escritura hacia la API (POST/asociaciones) requieren criterios de aceptación más detallados desde la planeación, especialmente en lo referente a manejo de errores, estados de carga y retroalimentación visual al usuario. Esto permitiría estimar con mayor precisión el esfuerzo real de pruebas en estas tareas.
 
-En conclusión, la iteración 3 reflejó un incremento en la velocidad del equipo respecto a la iteración 1, alcanzando 13 puntos completados por sprint. Este aumento es consistente con el nivel de madurez técnica acumulada y con la familiaridad del equipo con los patrones arquitectónicos del proyecto, y servirá como referencia base para la planificación de futuras iteraciones.
-
+En conclusión, la iteración 2 reflejó un incremento en la velocidad del equipo respecto a la iteración 1, alcanzando 13 puntos completados por sprint. Este aumento es consistente con el nivel de madurez técnica acumulada y con la familiaridad del equipo con los patrones arquitectónicos del proyecto, y servirá como referencia base para la planificación de futuras iteraciones.
 ---
 
 # Tabla de Historias de Usuario – Sprint 3
@@ -54,15 +54,15 @@ En conclusión, la iteración 3 reflejó un incremento en la velocidad del equip
 
 ---
 
-# Velocidad del Sprint 1
+# Velocidad del Sprint 2
 
 | Sprint | Puntos comprometidos | Puntos completados | Velocidad |
 |---|---|---|---|
-| Sprint 3 | 8 | 8 | 8 |
+| Sprint 2 | 8 | 8 | 8 |
 
 ---
 
-# Gráfica de velocidad del Sprint 1
+# Gráfica de velocidad del Sprint 2
 
 <img width="1400" height="1000" alt="velocidad" src="https://github.com/user-attachments/assets/09ec31d2-418b-4fab-bc7a-2b56857f3c7a" />
 
