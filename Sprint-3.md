@@ -529,6 +529,7 @@ Configuración técnica
 | 1 | `testAddCommentFlow` | Al completar todos los campos del formulario y guardar, se muestra el mensaje de éxito |
 | 2 | `testAddCommentValidation` | Al intentar guardar con el formulario vacío, se muestra el mensaje de error de campos obligatorios |
 
+<img width="1184" height="349" alt="image" src="https://github.com/user-attachments/assets/93be7d18-9a2a-4faa-85c9-bf95a2a14188" />
 
 
 Sincronización de red (IdlingResource)
