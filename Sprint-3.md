@@ -31,17 +31,17 @@ para una visualizacion mas clara adjunto archivo de diagramacion.
 
 # Reflexión de la estimación – Iteración 2
 
-Durante la iteración 2, el equipo trabajó en tres Historias de Usuario orientadas a la gestión activa de contenido dentro de la aplicación: creación de álbumes, asociación de tracks y vinculación de álbumes a coleccionistas. La planeación inicial contempló un total de 13 puntos de historia, distribuidos en la HU07 con 5 puntos, la HU08 con 3 puntos y la HU11 con 5 puntos.
+Durante la iteración 2, el equipo trabajó en tres Historias de Usuario orientadas a la consulta de artistas y la interacción con álbumes mediante comentarios: HU03 (Consultar listado de artistas), HU04 (Consultar información detallada de un artista) y HU09 (Comentar un álbum).
 
 El sprint tuvo una duración de 2 semanas y contó con la participación de 4 integrantes del equipo. Al finalizar la iteración, las tres historias fueron completadas exitosamente, logrando cumplir el 100% de los objetivos definidos para el sprint.
 
-La estimación resultó apropiada en términos generales, aunque la HU07 y la HU11 demandaron una atención particular en la validación de formularios y en el manejo de respuestas de la API para operaciones de escritura (POST), lo que implicó un esfuerzo ligeramente mayor al anticipado en las pruebas de integración. Sin embargo, este esfuerzo se compensó gracias a la infraestructura de red y de repositorio ya establecida en el sprint anterior, que facilitó la extensión de `NetworkServiceAdapter` y la incorporación de `CollectorRepository` sin necesidad de rediseñar la arquitectura base.
+La estimación resultó adecuada en líneas generales. La HU03 y la HU04 siguieron el mismo patrón arquitectónico establecido en el Sprint 1 — MVVM con Repository — lo que permitió completarlas con fluidez al aprovechar la estructura ya conocida por el equipo. La HU09 concentró mayor esfuerzo en la integración del flujo de escritura hacia la API y en la validación del formulario de comentarios, lo cual fue debidamente contemplado en su estimación.
 
-Uno de los aspectos positivos identificados fue la solidez de la arquitectura MVVM construida en la iteración previa: agregar `AddAlbumViewModel` y `CollectorViewModel` siguió un patrón claro y conocido por todo el equipo, lo que redujo la curva de aprendizaje y aceleró el desarrollo. Asimismo, la separación entre interfaces de repositorio e implementaciones permitió avanzar en paralelo sobre distintas HUs sin generar conflictos de integración.
+Uno de los aspectos positivos identificados fue la reutilización de la infraestructura de `NetworkServiceAdapter` y del patrón Repository, que permitió incorporar `ArtistRepository` y `ArtistRepositoryImpl` sin necesidad de rediseñar la arquitectura base. Esto redujo significativamente el tiempo de configuración y permitió al equipo enfocarse en la lógica de negocio de cada historia.
 
-Como oportunidad de mejora, el equipo identifica que las historias de usuario que involucran flujos de escritura hacia la API (POST/asociaciones) requieren criterios de aceptación más detallados desde la planeación, especialmente en lo referente a manejo de errores, estados de carga y retroalimentación visual al usuario. Esto permitiría estimar con mayor precisión el esfuerzo real de pruebas en estas tareas.
+Como oportunidad de mejora, el equipo identifica que las tareas de pruebas E2E sobre flujos que involucran llamadas de red asíncronas requieren una estimación diferenciada, ya que la sincronización mediante `IdlingResource` añade una complejidad de configuración que no siempre se contempla en el tiempo base de la historia.
 
-En conclusión, la iteración 2 reflejó un incremento en la velocidad del equipo respecto a la iteración 1, alcanzando 13 puntos completados por sprint. Este aumento es consistente con el nivel de madurez técnica acumulada y con la familiaridad del equipo con los patrones arquitectónicos del proyecto, y servirá como referencia base para la planificación de futuras iteraciones.
+En conclusión, la iteración 2 mostró un incremento en la velocidad del equipo respecto al Sprint 1, lo que refleja la curva de aprendizaje y la consolidación del ritmo del equipo sobre la arquitectura del proyecto, y servirá como referencia para planificar las próximas iteraciones.
 ---
 
 # Tabla de Historias de Usuario – Sprint 3
