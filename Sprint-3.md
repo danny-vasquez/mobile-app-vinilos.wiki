@@ -9,30 +9,38 @@
 # DISEÑO ARQUITECTÓNICO
 
 **Diagrama de paquetes:**
-<img width="1047" height="802" alt="image" src="https://github.com/user-attachments/assets/f56ab7ca-4fc9-40c7-bec7-1c0bc7004da7" />
+<img width="1101" height="716" alt="image" src="https://github.com/user-attachments/assets/d0284dcb-b637-439b-9971-fd6110bae010" />
 
 
 **Diagrama de componentes:**
-
-<img width="1360" height="761" alt="image" src="https://github.com/user-attachments/assets/b3c7af8f-c1cf-49c6-bd6e-0a49488b0a0e" />
+<img width="1117" height="777" alt="image" src="https://github.com/user-attachments/assets/ca1fac68-4917-428a-8d06-18b1c609c80f" />
 
 
 
 **Diagrama de clases:**
-<img width="1077" height="831" alt="image" src="https://github.com/user-attachments/assets/19eda045-3460-4c44-8136-b53046e30e01" />
-# Reflexión de la estimación – Iteración 1
 
-Durante la iteración 1, el equipo trabajó en dos Historias de Usuario relacionadas con la consulta de álbumes y visualización de detalles dentro de la aplicación. La planeación inicial contempló un total de **8 puntos de historia**, distribuidos en la HU01 con 5 puntos y la HU02 con 3 puntos.
+<img width="1307" height="787" alt="image" src="https://github.com/user-attachments/assets/d6f130ec-bf7a-4c51-b8aa-f70644698247" />
+<img widt
+h="1141" height="505" alt="image" src="https://github.com/user-attachments/assets/0218ba6f-83e9-4015-8cda-799a7e76466d" />
 
-El sprint tuvo una duración de **2 semanas** y contó con la participación de **4 integrantes del equipo**. Al finalizar la iteración, ambas historias fueron completadas exitosamente, logrando cumplir el 100% de los objetivos definidos para el sprint.
 
-La estimación realizada fue adecuada para la capacidad del equipo, ya que las tareas pudieron desarrollarse dentro del tiempo previsto sin generar sobrecarga significativa. Además, la división de actividades entre diseño de interfaz, manejo de datos, gestión de estados y pruebas permitió mantener una distribución equilibrada del trabajo.
+para una visualizacion mas clara adjunto archivo de diagramacion.
+[Diagramas_Sprint3.drawio](https://github.com/user-attachments/files/27904522/Diagramas_Sprint3.drawio)
 
-Uno de los aspectos positivos identificados fue que las tareas técnicas estaban claramente definidas desde el inicio, lo que facilitó la organización y redujo la incertidumbre durante el desarrollo. Asimismo, la reutilización de componentes entre el listado y el detalle de álbum ayudó a optimizar tiempos de implementación.
 
-Como oportunidad de mejora, el equipo considera importante seguir refinando las estimaciones en futuras iteraciones, especialmente en tareas relacionadas con pruebas e integración de navegación, ya que estas pueden requerir más tiempo del esperado dependiendo de la complejidad de la aplicación.
+**Reflexión de la estimación – Iteración 3**
 
-En conclusión, la iteración 1 tuvo una velocidad estable y acorde con la capacidad del equipo, alcanzando una velocidad de **8 puntos completados por sprint**, lo que servirá como referencia para planificar próximas iteraciones.
+Durante la iteración 3, el equipo trabajó en tres Historias de Usuario orientadas a la gestión activa de contenido dentro de la aplicación: creación de álbumes, asociación de tracks y vinculación de álbumes a coleccionistas. La planeación inicial contempló un total de 13 puntos de historia, distribuidos en la HU07 con 5 puntos, la HU08 con 3 puntos y la HU11 con 5 puntos.
+
+El sprint tuvo una duración de 2 semanas y contó con la participación de 4 integrantes del equipo. Al finalizar la iteración, las tres historias fueron completadas exitosamente, logrando cumplir el 100% de los objetivos definidos para el sprint.
+
+La estimación resultó apropiada en términos generales, aunque la HU07 y la HU11 demandaron una atención particular en la validación de formularios y en el manejo de respuestas de la API para operaciones de escritura (POST), lo que implicó un esfuerzo ligeramente mayor al anticipado en las pruebas de integración. Sin embargo, este esfuerzo se compensó gracias a la infraestructura de red y de repositorio ya establecida en sprints anteriores, que facilitó la extensión de NetworkServiceAdapter y la incorporación de CollectorRepository sin necesidad de rediseñar la arquitectura base.
+
+Uno de los aspectos positivos identificados fue la solidez de la arquitectura MVVM construida en iteraciones previas: agregar AddAlbumViewModel y CollectorViewModel siguió un patrón claro y conocido por todo el equipo, lo que redujo la curva de aprendizaje y aceleró el desarrollo. Asimismo, la separación entre interfaces de repositorio e implementaciones permitió avanzar en paralelo sobre distintas HUs sin generar conflictos de integración.
+
+Como oportunidad de mejora, el equipo identifica que las historias de usuario que involucran flujos de escritura hacia la API (POST/asociaciones) requieren criterios de aceptación más detallados desde la planeación, especialmente en lo referente a manejo de errores, estados de carga y retroalimentación visual al usuario. Esto permitiría estimar con mayor precisión el esfuerzo real de pruebas en estas tareas.
+
+En conclusión, la iteración 3 reflejó un incremento en la velocidad del equipo respecto a la iteración 1, alcanzando 13 puntos completados por sprint. Este aumento es consistente con el nivel de madurez técnica acumulada y con la familiaridad del equipo con los patrones arquitectónicos del proyecto, y servirá como referencia base para la planificación de futuras iteraciones.
 
 ---
 
