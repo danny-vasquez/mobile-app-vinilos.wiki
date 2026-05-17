@@ -42,6 +42,7 @@ Uno de los aspectos positivos identificados fue la reutilización de la infraest
 Como oportunidad de mejora, el equipo identifica que las tareas de pruebas E2E sobre flujos que involucran llamadas de red asíncronas requieren una estimación diferenciada, ya que la sincronización mediante `IdlingResource` añade una complejidad de configuración que no siempre se contempla en el tiempo base de la historia.
 
 En conclusión, la iteración 2 mostró un incremento en la velocidad del equipo respecto al Sprint 1, lo que refleja la curva de aprendizaje y la consolidación del ritmo del equipo sobre la arquitectura del proyecto, y servirá como referencia para planificar las próximas iteraciones.
+
 ---
 
 # Tabla de Historias de Usuario – Sprint 3
