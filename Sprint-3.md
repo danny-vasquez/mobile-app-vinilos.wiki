@@ -507,7 +507,7 @@ Compatibilidad de emulador -> Espresso requiere API 34 (Android 14) o inferior. 
 | 5 | `clickingFirstArtistNavigatesToDetail` | Al tocar el primer artista se navega a la pantalla de detalle |
 Configuración técnica
 
-<img width="1339" height="391" alt="image" src="https://github.com/user-attachments/assets/6d1a6b2e-c745-4029-9be6-eaf11e7f3604" />
+<img width="1171" height="327" alt="image" src="https://github.com/user-attachments/assets/6df6087f-36a6-4b25-86a8-2f20334d36c8" />
 
 ## ArtistDetailE2ETest — Detalle de artista
 
@@ -520,7 +520,7 @@ Configuración técnica
 | 5 | `artistImageIsDisplayed` | La imagen del artista es visible |
 | 6 | `progressBarIsHiddenAfterLoading` | El indicador de carga desaparece tras recibir los datos del artista |
 
-<img width="1283" height="397" alt="image" src="https://github.com/user-attachments/assets/aed17187-9866-4ed4-985f-fdd55fda7b90" />
+<img width="1219" height="330" alt="image" src="https://github.com/user-attachments/assets/02ba10c2-2766-4d47-88a9-48c05eb622ed" />
 
 ## CommentE2ETest — Comentarios en álbum
 
@@ -529,7 +529,7 @@ Configuración técnica
 | 1 | `testAddCommentFlow` | Al completar todos los campos del formulario y guardar, se muestra el mensaje de éxito |
 | 2 | `testAddCommentValidation` | Al intentar guardar con el formulario vacío, se muestra el mensaje de error de campos obligatorios |
 
-<img width="1171" height="327" alt="image" src="https://github.com/user-attachments/assets/6df6087f-36a6-4b25-86a8-2f20334d36c8" />
+
 
 Sincronización de red (IdlingResource)
 
