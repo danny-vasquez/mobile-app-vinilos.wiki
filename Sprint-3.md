@@ -183,36 +183,36 @@ Se aplicó la configuración completa y consistente de Glide en los tres puntos:
 ## Resultados
 **Xioami redmi note 13 pro API 34**
 
-View Live version 1.5.0
-<img width="1158" height="940" alt="image" src="https://github.com/user-attachments/assets/86b1e32c-e699-488f-84a2-4ee20ee7b422" />
+View Live version 2.5.0
+PENDIENTE
 View Live version actual
-<img width="1172" height="1039" alt="image" src="https://github.com/user-attachments/assets/0dfa4b83-ea1b-4f66-85ff-bb466ddc2bba" />
-Kotlin allocations version 1.5.0.
-<img width="1175" height="557" alt="image" src="https://github.com/user-attachments/assets/22212a58-0699-485e-8cb2-ed3f457fcd02" />
+PENDIENTE
+Kotlin allocations version 2.5.0.
+PENDIENTE
 Kotlin allocations version actual
-<img width="1174" height="522" alt="image" src="https://github.com/user-attachments/assets/802477ac-daac-4227-a77d-798882c965b8" />
+PENDIENTE
 
 **Samsung A16 API 36**
 
-View Live version 1.5.0.
-<img width="1149" height="528" alt="image" src="https://github.com/user-attachments/assets/7803a419-13c9-4575-88c9-aa3a18eeb7cf" />
+View Live version 2.5.0.
+PENDIENTE
 View Live version actual
-<img width="1157" height="574" alt="image" src="https://github.com/user-attachments/assets/daa9ab86-08df-4d66-a76d-e6d15e979146" />
-Kotlin allocations version 1.5.0.
-<img width="1157" height="497" alt="image" src="https://github.com/user-attachments/assets/77a1c7d6-1c8e-474d-9512-45854bb8cb96" />
+PENDIENTE
+Kotlin allocations version 2.5.0.
+PENDIENTE
 Kotlin allocations version actual
-<img width="1157" height="494" alt="image" src="https://github.com/user-attachments/assets/586e106b-d331-4fa1-a7a8-388d1e3cc2af" />
+PENDIENTE
 
 **Samsung A15 API 36**
 
-<br>View Live version 1.5.0<br>
-<img width="717" height="505" alt="image" src="https://github.com/user-attachments/assets/8e925085-b731-4e09-bed7-03dfceab9ca1" />
+<br>View Live version 2.5.0<br>
+PENDIENTE
 <br>View Live version actual<br>
-<img width="661" height="450" alt="image" src="https://github.com/user-attachments/assets/c81af9f6-22f5-48c4-abfe-575772d3ef6f" />
-<br>Kotlin allocations version 1.5.0.<br>
-<img width="1050" height="667" alt="image" src="https://github.com/user-attachments/assets/92351741-3129-4bec-af18-b97aa2ec7d50" />
+PENDIENTE
+<br>Kotlin allocations version 2.5.0.<br>
+PENDIENTE
 <br>Kotlin allocations version actual<br>
-<img width="942" height="717" alt="image" src="https://github.com/user-attachments/assets/6b6a299b-5d13-492e-a1c6-9cc47f50dc1c" />
+PENDIENTE
 
 # Análisis de perfilación y microoptimizaciones de la aplicación Android
 
