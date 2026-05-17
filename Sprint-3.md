@@ -44,12 +44,13 @@ En conclusión, la iteración 3 reflejó un incremento en la velocidad del equip
 
 ---
 
-# Tabla de Historias de Usuario – Sprint 1
+# Tabla de Historias de Usuario – Sprint 3
 
 | Historia de Usuario | Descripción | Puntos | Estado |
 |---|---|---|---|
-| HU01 | Consultar catálogo de álbumes | 5 | Completada |
-| HU02 | Consultar información detallada de un álbum | 3 | Completada |
+| HU07 | Crear un álbum | 5 | Completada |
+| HU08 | Asociar tracks a un álbum | 3 | Completada |
+| HU11 | Agregar álbum a coleccionista | 5 | Completada |
 
 ---
 
@@ -57,7 +58,7 @@ En conclusión, la iteración 3 reflejó un incremento en la velocidad del equip
 
 | Sprint | Puntos comprometidos | Puntos completados | Velocidad |
 |---|---|---|---|
-| Sprint 1 | 8 | 8 | 8 |
+| Sprint 3 | 8 | 8 | 8 |
 
 ---
 
