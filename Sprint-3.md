@@ -478,7 +478,7 @@ En términos generales, la evolución entre versiones es positiva y demuestra un
 ---
 # ESTRATEGIA DE PRUEBAS
 
-link documento estrategia de pruebas: [link-estrategia](https://uniandes-my.sharepoint.com/:w:/g/personal/al_ospinar1_uniandes_edu_co/IQDX3wrqILL0Tbf7XbAILSWcAb-ynSK4P8ZQfzPrl-w0n7c?e=zShWHs)
+link documento estrategia de pruebas: [link-estrategia](https://uniandes-my.sharepoint.com/:w:/g/personal/dj_vasquez_uniandes_edu_co/IQCX-Z0lKXT8TYsbJP-YI3W2ASPCL5mbiOt7Fqm50LPRxG8?e=E7MTls)
 
 # PRUEBAS E2E Y RESULTADOS
 
