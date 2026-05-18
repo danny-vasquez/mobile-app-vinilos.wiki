@@ -67,104 +67,137 @@ En conclusión, la iteración 2 mostró un incremento en la velocidad del equipo
 
 <img width="1400" height="1000" alt="velocidad" src="https://github.com/user-attachments/assets/09ec31d2-418b-4fab-bc7a-2b56857f3c7a" />
 
-# MICRO-OPTIMIZACIONES REALIZADAS
+# MICRO-OPTIMIZACIONES REALIZADAS — Sprint 2 (HU07, HU08, HU11)
 
-Se realizó un análisis de la arquitectura actual de la aplicación antes de aplicar cualquier cambio, evaluando cuatro áreas: concurrencia, caché en memoria, estructuras de datos y carga de imágenes. A continuación se documentan las decisiones técnicas tomadas y su justificación.
+Se realizó un análisis de la arquitectura de las tres nuevas historias de usuario antes de finalizar su implementación, evaluando las mismas cuatro áreas del sprint anterior: concurrencia, caché en memoria, estructuras de datos y carga de imágenes. A continuación se documentan las decisiones técnicas tomadas y su justificación.
 
 ---
 
-## 1. Caché en memoria para pantallas de detalle
+## 1. Invalidación de caché tras escritura exitosa
 
 **Archivos modificados:** `NetworkServiceAdapter.kt`
 
 **Problema identificado:**  
-Cada vez que el usuario navegaba al detalle de un álbum o artista y regresaba (`navigateUp()`), el Fragment de detalle era destruido junto con su ViewModel. Al volver a abrir el mismo detalle, se disparaba una nueva llamada de red aunque los datos no hubieran cambiado.
+El caché de álbumes en memoria (`albumDetailCache`) introducido en el sprint anterior almacena el objeto `Album` completo, incluyendo su lista de `tracks`. Al agregar un track exitosamente (HU08), el servidor actualiza el álbum en su base de datos, pero el Singleton local conserva la versión desactualizada del objeto. La próxima vez que el usuario regresa al detalle del álbum, el caché entregaría la lista de tracks sin el recién agregado, generando una inconsistencia visible.
 
 **Solución implementada:**  
-Se agregaron dos mapas de caché como campos del Singleton de `NetworkServiceAdapter`:
+Al recibir la respuesta exitosa de `postTrack()`, se elimina la entrada correspondiente del caché antes de entregar el resultado al caller:
 
 ```kotlin
-private val albumCache = HashMap<Int, Album>()
-private val artistCache = HashMap<String, ArtistDetail>()
+albumDetailCache.remove(albumId)
+onComplete(track)
 ```
 
-Los métodos `getAlbum()` y `getArtistDetail()` consultan el caché antes de hacer la petición de red. Si el dato existe, lo retornan inmediatamente; si no, realizan la petición HTTP y almacenan el resultado antes de entregarlo al caller.
+De este modo, la siguiente visita al detalle del álbum fuerza una nueva petición de red y obtiene el objeto actualizado con el track incluido.
 
-La clave del caché de artistas usa el formato `"${type}_${id}"` (por ejemplo, `"musician_3"` o `"band_7"`) para evitar colisiones entre músicos y bandas que puedan compartir el mismo identificador numérico en la API.
-
-**Decisión sobre comentarios:**  
-`getComments()` no fue cacheado deliberadamente. Los comentarios son mutables: el usuario puede agregar uno nuevo desde la misma pantalla de detalle. Cachearlos implicaría mostrar una lista desactualizada inmediatamente después de una inserción exitosa, generando una inconsistencia visible en la UI.
-
-**Por qué el caché vive en el Singleton y no en el ViewModel:**  
-El ViewModel de detalle es destruido al ejecutar `navigateUp()`. Si el caché viviera en el ViewModel, se perdería en cada navegación. El `NetworkServiceAdapter` es un Singleton con el ciclo de vida de la aplicación, lo que garantiza que el caché persiste durante toda la sesión.
+**Por qué `postAlbum()` no invalida el caché de lista:**  
+`postAlbum()` crea un álbum nuevo, por lo que no existe una entrada previa en `albumDetailCache` que invaldar. La lista de álbumes (`getAlbums()`) no está cacheada a nivel de Singleton, por lo que el nuevo álbum aparecerá en la próxima carga de la pantalla de lista sin intervención adicional.
 
 ---
 
-## 2. Guardia de datos en ViewModels de lista
+## 2. Sealed `UiState` como guardia contra doble envío y ANRs
 
-**Archivos modificados:** `AlbumsViewModel.kt`, `ArtistsViewModel.kt`
+**Archivos modificados:** `CreateAlbumViewModel.kt`, `AddTrackViewModel.kt`, `AddCollectorAlbumViewModel.kt`
 
 **Problema identificado:**  
-En Navigation Component, al navegar de la pantalla de lista al detalle y volver, el Fragment de lista pasa por `onViewCreated()` nuevamente, invocando `refreshDataFromNetwork()` aunque el LiveData ya tuviera datos válidos. Esto generaba una llamada de red innecesaria cuyo resultado era idéntico al ya mostrado.
+Los formularios de creación implican operaciones de red que pueden tardar varios segundos. Sin una gestión de estado explícita, el usuario podría pulsar el botón de guardar múltiples veces antes de recibir respuesta, disparando varias peticiones `POST` simultáneas al servidor. Además, una validación cliente que falle sin feedback visual deja al usuario sin saber por qué el formulario no avanza.
 
 **Solución implementada:**  
-Se agregó un parámetro `forceRefresh: Boolean = false` al método de carga de datos. Al inicio del método se evalúa la siguiente condición:
+Cada ViewModel expone un `LiveData<UiState>` modelado con una sealed class que refleja el ciclo de vida exacto de la operación:
+
+| ViewModel | Estados |
+|---|---|
+| `CreateAlbumViewModel` | `Idle → Loading → Success / Error(field?)` |
+| `AddTrackViewModel` | `Idle → Loading → Success / Error(field?)` |
+| `AddCollectorAlbumViewModel` | `LoadingCollectors → Ready → Saving → Success / Error(field?)` |
+
+El Fragment observa el estado y delega en `setLoadingState(loading: Boolean)`, que deshabilita el botón de guardar (`btnSave.isEnabled = !loading`) y muestra el `CircularProgressIndicator` mientras la operación está en curso:
 
 ```kotlin
-if (!forceRefresh && !data.value.isNullOrEmpty()) return
+private fun setLoadingState(loading: Boolean) {
+    binding.btnSave.isEnabled = !loading
+    binding.progressIndicator.visibility = if (loading) View.VISIBLE else View.GONE
+}
 ```
 
-Si el LiveData ya contiene datos y no se solicitó una actualización explícita, el método retorna sin realizar ninguna operación de red.
+El estado `Error` incluye un campo opcional `field: String?` que permite dirigir el mensaje de error directamente al `TextInputLayout` correspondiente (nombre, portada, fecha, etc.), sin necesidad de un Snackbar genérico que el usuario puede no asociar al campo incorrecto.
 
-**Integración con flujos de actualización explícita:**  
-Los dos puntos donde el usuario puede solicitar datos frescos pasan `forceRefresh = true`:
-
-- **Swipe-to-refresh:** garantiza que el gesto del usuario siempre produzca una llamada de red real.
-- **Botón de reintento del Snackbar de error:** al reintentar luego de un fallo de red, se fuerza la actualización para no retornar vacío desde el estado previo del ViewModel.
+**Prevención de ANR:**  
+Al deshabilitar el botón durante la operación de red, se elimina la posibilidad de acumular peticiones en la cola de Volley desde la misma pantalla. Una cola saturada no produce un ANR técnico (Volley despacha en su propio hilo), pero sí puede generar comportamientos inesperados en la UI al llegar múltiples respuestas para el mismo recurso.
 
 ---
 
-## 3. DiffUtil en `CommentAdapter` y `ArtistAlbumAdapter`
+## 3. `postValue()` para entrega segura de resultados asíncronos
 
-**Archivos modificados:** `CommentAdapter.kt`, `ArtistAlbumAdapter.kt`
+**Archivos modificados:** `CreateAlbumViewModel.kt`, `AddTrackViewModel.kt`, `AddCollectorAlbumViewModel.kt`
 
 **Problema identificado:**  
-Ambos adaptadores usaban `notifyDataSetChanged()` para reflejar cambios en la lista. Este método invalida la totalidad del RecyclerView independientemente de cuántos ítems hayan cambiado, suprimiendo las animaciones de ítem y forzando el re-binding de todos los ViewHolder visibles, incluso los que no cambiaron.
+Todas las operaciones de red utilizan Volley con callbacks. Aunque Volley entrega sus respuestas en el hilo principal por defecto, cualquier cambio futuro en la configuración del `RequestQueue` (p. ej., un `ExecutorDelivery` personalizado) podría hacer que los callbacks llegaran desde un hilo de fondo. Llamar a `setValue()` de un `MutableLiveData` desde un hilo que no sea el principal lanza una excepción en tiempo de ejecución.
 
 **Solución implementada:**  
-Se reemplazó `notifyDataSetChanged()` por `DiffUtil.calculateDiff()` en ambos adaptadores, implementando:
+Los callbacks de éxito y error de todas las operaciones `POST` usan `postValue()` en lugar de `setValue()`:
 
-- `areItemsTheSame()`: compara por `id` como identificador estable de cada entidad.
-- `areContentsTheSame()`: compara el contenido completo del objeto para detectar actualizaciones.
+```kotlin
+onSuccess = { track ->
+    _uiState.postValue(AddTrackUiState.Success(track))
+},
+onError = { exception ->
+    _uiState.postValue(AddTrackUiState.Error(exception.message ?: "Error desconocido"))
+}
+```
 
-**Impacto diferenciado por adaptador:**
-
-| Adaptador | Impacto |
-|---|---|
-| `CommentAdapter` | Al agregar un comentario, el nuevo ítem aparece con animación de inserción en lugar de redibujar toda la lista, confirmando visualmente al usuario que su acción fue exitosa. |
-| `ArtistAlbumAdapter` | Mantiene consistencia arquitectónica y evita redraws innecesarios si en el futuro la lista puede actualizarse dinámicamente. |
+`postValue()` encola la actualización en el hilo principal independientemente del hilo desde el que se llame, garantizando seguridad sin costo adicional cuando el callback ya llega en el hilo principal.
 
 ---
 
-## 4. Consistencia en la configuración de Glide
+## 4. Limpieza de ViewBinding en `onDestroyView()`
 
-**Archivos modificados:** `ArtistAlbumAdapter.kt`, `AlbumDetailFragment.kt`, `ArtistDetailFragment.kt`
+**Archivos modificados:** `CreateAlbumFragment.kt`, `AddTrackFragment.kt`, `AddCollectorAlbumFragment.kt`
 
 **Problema identificado:**  
-`AlbumAdapter` y `ArtistAdapter` tenían Glide correctamente configurado con `placeholder`, `error` y `crossfade`. Sin embargo, tres puntos de carga de imágenes carecían de alguna de estas configuraciones:
-
-| Punto de carga | Configuración faltante |
-|---|---|
-| `ArtistAlbumAdapter` | `placeholder`, `error`, `crossfade` |
-| `AlbumDetailFragment` | `crossfade` |
-| `ArtistDetailFragment` | `error`, `crossfade` |
+En Navigation Component, un Fragment puede permanecer vivo en el backstack después de que su vista es destruida (al navegar hacia adelante). Si el binding queda referenciado como campo de la instancia, retiene toda la jerarquía de vistas en memoria aunque ya no sea visible ni interactuable.
 
 **Solución implementada:**  
-Se aplicó la configuración completa y consistente de Glide en los tres puntos:
+Los tres Fragments anulan la referencia al binding en `onDestroyView()`, siguiendo el mismo patrón del resto de la aplicación:
 
-- **`placeholder`:** imagen mostrada mientras la petición de red está en curso, evitando espacios en blanco visibles.
-- **`error`:** imagen de fallback cuando la URL es inválida, la red falla o Glide no puede decodificar el recurso.
-- **`crossfade`:** transición suave al momento en que la imagen real reemplaza al placeholder, mejorando la percepción de fluidez.
+```kotlin
+override fun onDestroyView() {
+    super.onDestroyView()
+    _binding = null
+}
+```
+
+La propiedad pública `binding` se define como `_binding!!` de modo que cualquier acceso fuera del ciclo de vida válido lanza una excepción explícita en lugar de un NullPointerException silencioso.
+
+**Observadores con `viewLifecycleOwner`:**  
+Complementariamente, los tres Fragments observan el LiveData del ViewModel usando `viewLifecycleOwner` en lugar de `this`. Esto garantiza que el observador se cancela automáticamente cuando la vista es destruida, evitando que callbacks de red que llegan tarde intenten actualizar vistas que ya no existen.
+
+---
+
+## 5. FragmentResult API para comunicación desacoplada entre pantallas
+
+**Archivos modificados:** `AddTrackFragment.kt`, `AlbumDetailFragment.kt`
+
+**Problema identificado:**  
+Al agregar un track exitosamente (HU08), el Fragment padre (`AlbumDetailFragment`) debe actualizar su lista de tracks para reflejar el nuevo elemento. Las alternativas directas son: compartir un ViewModel entre ambos Fragments, pasar una referencia al Fragment padre, o usar un bus de eventos. Todas estas opciones introducen acoplamiento o pueden producir fugas de memoria si las referencias no se limpian correctamente.
+
+**Solución implementada:**  
+Se utiliza la `FragmentResult API` de Navigation Component, que es el mecanismo oficial para comunicar resultados entre destinos:
+
+```kotlin
+// En AddTrackFragment, al guardar exitosamente:
+setFragmentResult("track_added", Bundle())
+findNavController().navigateUp()
+```
+
+```kotlin
+// En AlbumDetailFragment, escuchando el resultado:
+setFragmentResultListener("track_added") { _, _ ->
+    if (albumId > 0) viewModel.fetchAlbum(albumId)
+}
+```
+
+`AlbumDetailFragment` recibe la señal, recupera el álbum actualizado del servidor (el caché fue invalidado por `postTrack()`) y actualiza la lista de tracks con los datos frescos. La comunicación ocurre exclusivamente a través del `FragmentManager`, sin referencias directas entre Fragments.
 
 ---
 
@@ -172,12 +205,11 @@ Se aplicó la configuración completa y consistente de Glide en los tres puntos:
 
 | Área | Justificación |
 |---|---|
-| **Concurrencia (Volley + callbacks)** | El modelo funciona correctamente. Los callbacks de Volley se entregan en el hilo principal; `postValue()` maneja la entrega segura a observadores de LiveData sin condiciones de carrera. Migrar a corrutinas requeriría envolver Volley en `suspendCancellableCoroutine` y refactorizar todas las interfaces de repositorio y ViewModels, lo que constituye un refactor de arquitectura que no aporta mejora de rendimiento para la escala actual de la app. |
-| **`AlbumAdapter` y `ArtistAdapter`** | Ya utilizan DiffUtil y tienen Glide completamente configurado. Sin cambios necesarios. |
-| **`TrackAdapter`** | Usa `notifyDataSetChanged()` pero la lista de tracks se carga una única vez al abrir el detalle del álbum y nunca se actualiza durante el ciclo de vida de la pantalla. Introducir DiffUtil no aporta valor práctico medible. |
-| **Estructuras de datos (`ArrayMap`)** | No se identificaron `HashMap` en rutas críticas de rendimiento ni con colecciones de tamaño suficiente para que el overhead de `ArrayMap` sea relevante. Los mapas existentes son de configuración interna con pocas claves. |
-| **Parseo JSON, lógica de negocio, layouts, navegación** | Fuera del alcance de las optimizaciones y sin problemas funcionales identificados. |
-
+| **Caché de coleccionistas en `getCollectorsList()`** | La lista de coleccionistas se carga una única vez al abrir la pantalla de HU11 y se descarta cuando el Fragment es destruido. Cachearla en el Singleton agregaría complejidad de invalidación sin beneficio real: la pantalla es poco frecuente y la lista de coleccionistas es mutable. |
+| **Caché de álbum tras `postAlbum()`** | `postAlbum()` (HU07) crea un recurso nuevo. No existe una entrada previa que cachear ni que invaldar. Sin intervención necesaria. |
+| **DiffUtil en `TrackAdapter`** | La lista de tracks se carga una única vez al abrir el detalle del álbum y no cambia durante el ciclo de vida de la vista. `notifyDataSetChanged()` es correcto para este caso; introducir DiffUtil no reduciría redraws medibles. |
+| **Validación en servidor vs. cliente** | Los tres ViewModels validan en cliente antes de hacer la petición de red. Esto no elimina la validación en servidor, sino que evita round-trips innecesarios para errores evidentes (campo vacío, URL sin prefijo, formato de duración inválido), reduciendo latencia percibida y carga en el servidor. |
+| **Concurrencia (corrutinas)** | El modelo de callbacks de Volley con `postValue()` funciona correctamente y sin condiciones de carrera para la escala de esta aplicación. Migrar a corrutinas implicaría refactorizar todas las interfaces de repositorio y ViewModels, constituyendo un cambio de arquitectura que excede el alcance de las optimizaciones de sprint. |
 
 # REPORTE DEL PERFILAMIENTO DE LA APP
 ## Resultados
