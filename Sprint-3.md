@@ -45,13 +45,13 @@ En conclusión, la iteración 2 mostró un incremento en la velocidad del equipo
 
 ---
 
-# Tabla de Historias de Usuario – Sprint 3
+# Tabla de Historias de Usuario – Sprint 2
 
 | Historia de Usuario | Descripción | Puntos | Estado |
 |---|---|---|---|
-| HU07 | Crear un álbum | 5 | Completada |
-| HU08 | Asociar tracks a un álbum | 3 | Completada |
-| HU11 | Agregar álbum a coleccionista | 5 | Completada |
+| HU03 | Consultar listado de artistas | 5 | Completada |
+| HU04 | Consultar información detallada de un artista | 3 | Completada |
+| HU09 | Comentar un álbum | 5 | Completada |
 
 ---
 
@@ -59,13 +59,40 @@ En conclusión, la iteración 2 mostró un incremento en la velocidad del equipo
 
 | Sprint | Puntos comprometidos | Puntos completados | Velocidad |
 |---|---|---|---|
-| Sprint 2 | 8 | 8 | 8 |
+| Sprint 2 | 13 | 13 | 13 |
 
 ---
 
-# Gráfica de velocidad del Sprint 2
+# Burndown Chart del proyecto (Sprint 1 al Sprint 2)
 
-<img width="1400" height="1000" alt="velocidad" src="https://github.com/user-attachments/assets/09ec31d2-418b-4fab-bc7a-2b56857f3c7a" />
+```mermaid
+xychart-beta
+    title "Burndown Chart del Proyecto"
+    x-axis ["Inception", "Sprint 1", "Sprint 2"]
+    y-axis "Puntos restantes" 0 --> 42
+    line [42, 34, 21]
+```
+
+## Explicación del Burndown Chart
+
+El proyecto cuenta con un total estimado de **42 puntos de historia** distribuidos en **3 sprints**.
+
+- Al iniciar el proyecto se tenían pendientes **42 puntos**.
+- Después del **Sprint 1** se completaron **8 puntos**, quedando **34 puntos restantes**.
+- Después del **Sprint 2** se completaron **13 puntos adicionales**, quedando **21 puntos restantes**.
+
+La gráfica muestra una disminución constante de trabajo pendiente, reflejando un avance estable del equipo a lo largo de las iteraciones.
+---
+
+# Velocidad acumulada del proyecto
+
+| Sprint | Puntos completados |
+|---|---|
+| Sprint 1 | 8 |
+| Sprint 2 | 13 |
+| Total acumulado | 21 |
+
+El proyecto contempla un total estimado de **42 puntos de historia** distribuidos en **3 sprints**, por lo que al finalizar el Sprint 2 se completó aproximadamente el **50% del total planificado del proyecto**.
 
 # MICRO-OPTIMIZACIONES REALIZADAS - Sprint 3 (HU07, HU08, HU11)
 
