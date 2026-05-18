@@ -67,7 +67,7 @@ En conclusión, la iteración 2 mostró un incremento en la velocidad del equipo
 
 <img width="1400" height="1000" alt="velocidad" src="https://github.com/user-attachments/assets/09ec31d2-418b-4fab-bc7a-2b56857f3c7a" />
 
-# MICRO-OPTIMIZACIONES REALIZADAS — Sprint 2 (HU07, HU08, HU11)
+# MICRO-OPTIMIZACIONES REALIZADAS - Sprint 3 (HU07, HU08, HU11)
 
 Se realizó un análisis de la arquitectura de las tres nuevas historias de usuario antes de finalizar su implementación, evaluando las mismas cuatro áreas del sprint anterior: concurrencia, caché en memoria, estructuras de datos y carga de imágenes. A continuación se documentan las decisiones técnicas tomadas y su justificación.
 
