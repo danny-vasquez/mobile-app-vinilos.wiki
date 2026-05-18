@@ -273,10 +273,6 @@ PENDIENTE
 <br>Kotlin allocations version actual<br>
 PENDIENTE
 
-# Análisis de perfilación y microoptimizaciones de la aplicación Android
-
-## Contexto general(PENDIENTE)
-
 
 ---
 
