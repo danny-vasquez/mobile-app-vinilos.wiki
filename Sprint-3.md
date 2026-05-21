@@ -345,3 +345,130 @@ NetworkServiceAdapter.getArtists()
   └── decrement()  ← al recibir respuesta o error
 Los tests registran el IdlingResource en @Before y lo desregistran en @After.
 
+# Pruebas Exploratorias Automatizadas con Monkey
+
+## Objetivo
+
+Se realizaron pruebas exploratorias automatizadas utilizando la herramienta Monkey de Android con el objetivo de evaluar la estabilidad, robustez y tolerancia a fallos de la aplicación móvil `Vinilos` frente a eventos aleatorios generados automáticamente.
+
+---
+
+# Configuración de la prueba
+
+## Herramienta utilizada
+
+- Android Debug Bridge (ADB)
+- Monkey Tool
+- Visual Studio Code
+- Dispositivo Android físico/emulador
+
+---
+
+# Comando ejecutado
+
+```powershell
+adb shell monkey -p com.uniandes.appmoviles.vinilos `
+--throttle 250 `
+--pct-touch 40 `
+--pct-motion 25 `
+--pct-nav 15 `
+--pct-appswitch 10 `
+--pct-anyevent 10 `
+--ignore-crashes `
+--ignore-timeouts `
+--ignore-security-exceptions `
+-v -v 3000 > monkey_test_results.txt
+```
+
+---
+
+# Justificación de configuración
+
+| Parámetro | Descripción |
+|---|---|
+| `--throttle 250` | Introduce una pausa de 250 ms entre eventos para simular interacciones más realistas |
+| `--pct-touch 40` | Prioriza eventos táctiles similares al uso cotidiano |
+| `--pct-motion 25` | Simula desplazamientos y gestos |
+| `--pct-nav 15` | Evalúa navegación entre pantallas |
+| `--pct-appswitch 10` | Simula cambios entre aplicaciones |
+| `--pct-anyevent 10` | Genera eventos impredecibles para pruebas de estrés |
+| `3000 eventos` | Permite una cobertura amplia de comportamiento |
+| `--ignore-crashes` | Continúa la prueba incluso si ocurren errores |
+
+---
+
+# Resultados obtenidos
+
+| Métrica | Resultado |
+|---|---|
+| Eventos configurados | 3000 |
+| Tipo de prueba | Exploratoria aleatoria |
+| Aplicación evaluada | Vinilos |
+| Crashes detectados | No evidenciados en el log analizado |
+| ANR detectados | No evidenciados |
+| Cierre inesperado | No observado |
+| Navegación | Estable |
+| Cambios de contexto | Correctamente manejados |
+
+---
+
+# Análisis de resultados
+
+Durante la ejecución de la prueba Monkey se observó que la aplicación respondió adecuadamente a múltiples tipos de eventos aleatorios, incluyendo navegación, interacciones táctiles, cambios de contexto y eventos del sistema.
+
+El log generado muestra la ejecución continua de eventos sin evidencia de excepciones críticas, cierres inesperados ni errores de tipo ANR (*Application Not Responding*). Esto evidencia que la aplicación posee un comportamiento estable frente a escenarios de uso impredecibles.
+
+Adicionalmente, se verificó que la aplicación fue capaz de recuperar correctamente el foco después de cambios de contexto y reinicios de actividad provocados por eventos aleatorios del sistema.
+
+---
+
+# Evidencias relevantes
+
+## Inicio correcto de la prueba
+
+```text
+Monkey: seed=1779451619071 count=3000
+AllowPackage: com.uniandes.appmoviles.vinilos
+```
+
+## Ejecución de eventos
+
+```text
+// Sending event #100
+// Sending event #500
+// Sending event #1000
+```
+
+## Reinicio controlado de actividades
+
+```text
+Allowing start of Intent
+cmp=com.uniandes.appmoviles.vinilos/.MainActivity
+```
+
+---
+
+# Observaciones adicionales
+
+Durante la prueba se detectaron intentos de interacción con aplicaciones externas del sistema, como Chrome y Gmail. Sin embargo, estos eventos fueron correctamente rechazados por Android debido a la restricción aplicada mediante el parámetro `-p`, el cual limita la ejecución únicamente al paquete de la aplicación evaluada.
+
+Este comportamiento es esperado y no representa un fallo de la aplicación.
+
+---
+
+# Conclusión
+
+Las pruebas exploratorias realizadas mediante Monkey permitieron validar la estabilidad general de la aplicación frente a interacciones aleatorias y eventos no controlados.
+
+Los resultados obtenidos indican que la aplicación mantiene un comportamiento estable y tolerante ante distintos escenarios de uso, sin presentar fallos críticos durante la ejecución de la prueba automatizada.
+
+Estas pruebas contribuyen a aumentar la confiabilidad del sistema y permiten identificar tempranamente posibles vulnerabilidades relacionadas con navegación, manejo de estados y control de excepciones.
+
+---
+
+# Anexos
+
+- Archivo completo de resultados: 
+[monkey_test_results.txt](https://github.com/user-attachments/files/28088326/monkey_test_results.txt)
+
+
