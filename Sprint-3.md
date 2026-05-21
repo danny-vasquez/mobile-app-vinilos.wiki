@@ -472,3 +472,222 @@ Estas pruebas contribuyen a aumentar la confiabilidad del sistema y permiten ide
 [monkey_test_results.txt](https://github.com/user-attachments/files/28088326/monkey_test_results.txt)
 
 
+# Análisis de resultados – Firebase Test Lab (Pixel 5 API 30)
+
+# Resultados generales de ejecución
+<img width="1463" height="658" alt="image" src="https://github.com/user-attachments/assets/7d5c107c-e2ae-421c-9847-5b4a48ebec09" />
+
+## Dispositivo evaluado
+
+| Característica | Valor |
+|---|---|
+| Dispositivo | Google Pixel 5 |
+| API Android | 30 |
+| Versión Android | Android 11 |
+| Orientación | Portrait |
+| Región | en_US |
+| Tipo de prueba | Robo Test |
+
+---
+
+# Análisis de exploración Robo
+
+La prueba Robo ejecutada sobre el dispositivo Google Pixel 5 permitió realizar una exploración automática extensa de la aplicación `Vinilos`, recorriendo múltiples actividades, pantallas y componentes internos de la aplicación.
+
+El grafo de navegación generado por Firebase evidencia una cobertura amplia de funcionalidades, incluyendo:
+
+- navegación entre artistas,
+- exploración de álbumes,
+- interacción con formularios,
+- selección de fechas,
+- navegación entre fragmentos,
+- visualización de detalles,
+- exploración de listas y componentes dinámicos.
+
+La herramienta logró recorrer correctamente distintos flujos funcionales sin presentar bloqueos críticos ni interrupciones de ejecución.
+
+<img width="363" height="1600" alt="image" src="https://github.com/user-attachments/assets/3ed431c8-0f7a-4871-9ae1-a2ecbb233fff" />
+
+---
+
+# Cobertura funcional observada
+
+## Funcionalidades exploradas automáticamente
+
+| Funcionalidad | Resultado |
+|---|---|
+| Navegación entre pantallas | Correcta |
+| Exploración de artistas | Correcta |
+| Exploración de álbumes | Correcta |
+| Formularios | Correctos |
+| Interacción con calendarios | Correcta |
+| Carga de vistas dinámicas | Correcta |
+| Navegación entre fragmentos | Estable |
+| Renderizado visual | Correcto |
+
+---
+
+# Análisis de rendimiento
+
+## Tiempo de inicio
+
+<img width="840" height="823" alt="image" src="https://github.com/user-attachments/assets/39a88f5c-978e-426a-af1a-6c0596a30861" />
+
+| Métrica | Resultado |
+|---|---|
+| Tiempo de visualización inicial | 695 ms |
+
+El tiempo de inicio observado indica un arranque rápido y adecuado de la aplicación dentro del dispositivo evaluado.
+
+---
+
+# Uso de CPU
+
+Durante la ejecución de la prueba se observaron variaciones normales en el uso de CPU derivadas de:
+
+- navegación automática,
+- renderizado de vistas,
+- carga de componentes,
+- transición entre actividades.
+
+No se identificaron picos excesivos ni patrones que sugieran bloqueos o sobrecarga crítica del sistema.
+
+---
+
+# Uso de memoria
+
+El consumo de memoria presentó un crecimiento progresivo controlado durante la exploración automática, asociado al cargue dinámico de vistas y actividades.
+
+No se evidenciaron:
+
+- fugas de memoria visibles,
+- cierres inesperados,
+- degradación severa del rendimiento,
+- ni reinicios de la aplicación.
+
+Esto indica un manejo adecuado de recursos durante la ejecución.
+
+---
+
+# Uso de red
+
+La actividad de red observada fue mínima y estable durante la prueba, sin generar impactos negativos sobre el rendimiento general de la aplicación.
+
+---
+
+# Línea de tiempo de eventos
+
+Firebase registró automáticamente distintas acciones realizadas durante la prueba Robo, incluyendo:
+
+| Tiempo | Acción detectada |
+|---|---|
+| 0:14 | Inicio de actividad principal |
+| 0:16 | Interacción con botón FAB |
+| 0:20 | Interacción con artistsFragment |
+| 0:23 | Interacción con albumsFragment |
+| 0:25 | Selección de “Sello discográfico” |
+| 0:27 | Selección de “Discos Fuentes” |
+
+Esto demuestra que la herramienta logró recorrer exitosamente componentes funcionales importantes de la aplicación.
+
+---
+
+# Análisis de accesibilidad
+
+<img width="832" height="192" alt="image" src="https://github.com/user-attachments/assets/c3508281-0a7c-49b4-8f6f-862225ddf395" />
+
+Firebase Test Lab identificó un total de 27 observaciones relacionadas con accesibilidad y usabilidad.
+
+## Distribución de hallazgos
+
+| Tipo | Cantidad |
+|---|---|
+| Advertencias | 1 |
+| Problemas menores | 15 |
+| Sugerencias | 11 |
+
+---
+
+# Problemas identificados
+
+## 1. Tamaño de objetivos táctiles
+
+Se detectó una advertencia relacionada con el tamaño de algunos elementos táctiles.
+
+<img width="460" height="596" alt="image" src="https://github.com/user-attachments/assets/9b905a0a-60b5-44f8-b14e-d31ef5691f65" />
+
+### Interpretación
+
+Algunos botones o componentes interactivos podrían presentar dimensiones reducidas, dificultando su interacción para ciertos usuarios.
+
+### Recomendación
+
+Incrementar el área táctil mínima de botones e íconos según las recomendaciones de accesibilidad de Android.
+
+---
+
+## 2. Contraste visual
+
+Se identificaron 13 problemas menores asociados al contraste visual.
+
+<img width="466" height="754" alt="image" src="https://github.com/user-attachments/assets/73749249-c45f-477b-8c77-8516f2506ddb" />
+
+### Interpretación
+
+Algunos elementos de texto o componentes podrían presentar diferencias de contraste insuficientes respecto al fondo.
+
+### Recomendación
+
+Mejorar la relación de contraste entre colores para facilitar la lectura y accesibilidad visual.
+
+---
+
+## 3. Etiquetas de contenido
+
+Se identificaron componentes con etiquetas de contenido incompletas o ausentes.
+
+<img width="442" height="579" alt="image" src="https://github.com/user-attachments/assets/abd66267-8a45-42b6-ba4d-23435a3d47f2" />
+
+
+### Interpretación
+
+Esto puede afectar el uso de lectores de pantalla y herramientas de accesibilidad.
+
+### Recomendación
+
+Agregar atributos `contentDescription` a elementos interactivos relevantes.
+
+---
+
+## 4. Implementación
+
+Firebase reportó observaciones menores relacionadas con implementación de accesibilidad.
+
+<img width="445" height="581" alt="image" src="https://github.com/user-attachments/assets/e0f05a80-a97e-4452-a5f5-ed476189ad05" />
+
+### Interpretación
+
+Corresponden principalmente a oportunidades de mejora y no afectan críticamente el funcionamiento general de la aplicación.
+
+---
+
+# Estabilidad general
+
+Durante la ejecución de la prueba Robo en el dispositivo Pixel 5:
+
+- No se detectaron crashes.
+- No se detectaron errores ANR.
+- No se evidenciaron cierres inesperados.
+- La navegación permaneció estable.
+- La aplicación mantuvo respuesta adecuada durante toda la exploración automática.
+
+---
+
+# Conclusión
+
+La prueba Robo ejecutada mediante Firebase Test Lab sobre el dispositivo Google Pixel 5 API 30 permitió validar exitosamente la estabilidad, navegación y comportamiento general de la aplicación `Vinilos`.
+
+Los resultados evidencian un comportamiento funcional adecuado bajo exploración automatizada, así como un rendimiento estable en términos de CPU, memoria y tiempos de respuesta.
+
+Adicionalmente, Firebase permitió identificar oportunidades de mejora relacionadas principalmente con accesibilidad visual y tamaño de elementos táctiles, contribuyendo al fortalecimiento de la calidad general de la aplicación.
+
