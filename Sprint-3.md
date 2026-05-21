@@ -242,25 +242,40 @@ setFragmentResultListener("track_added") { _, _ ->
 ## Resultados
 **Xioami redmi note 13 pro API 34**
 
-View Live version 2.5.0
-PENDIENTE
+View Live version 2.0.0
+
+<img width="921" height="816" alt="image" src="https://github.com/user-attachments/assets/e75f7e1a-994e-4667-a2fe-e5d49938e5bb" />
+
 View Live version actual
-PENDIENTE
-Kotlin allocations version 2.5.0.
-PENDIENTE
+
+<img width="921" height="446" alt="image" src="https://github.com/user-attachments/assets/59337538-b751-423e-862c-fa11cb113d7a" />
+
+Kotlin allocations version 2.0.0.
+
+<img width="921" height="436" alt="image" src="https://github.com/user-attachments/assets/d30a5e97-52e8-4248-90af-2c2a72ef2de8" />
+
 Kotlin allocations version actual
-PENDIENTE
+
+<img width="921" height="463" alt="image" src="https://github.com/user-attachments/assets/4fe9f6f8-2580-4c00-80f6-ef5516c27fae" />
 
 **Samsung A16 API 36**
 
-View Live version 2.5.0.
-PENDIENTE
+View Live version 2.0.0.
+
+<img width="921" height="457" alt="image" src="https://github.com/user-attachments/assets/aa338c26-5eb2-48c9-894a-f4d85412b11d" />
+
 View Live version actual
-PENDIENTE
-Kotlin allocations version 2.5.0.
-PENDIENTE
+
+<img width="921" height="423" alt="image" src="https://github.com/user-attachments/assets/f0a733d5-8b21-4f3c-9913-ee66373ba987" />
+
+Kotlin allocations version 2.0.0.
+
+<img width="921" height="393" alt="image" src="https://github.com/user-attachments/assets/d1d8b758-f075-49d2-8021-a2bec8ca65ac" />
+
 Kotlin allocations version actual
-PENDIENTE
+
+<img width="921" height="466" alt="image" src="https://github.com/user-attachments/assets/5f4bdf9c-2226-488d-bdea-a6d2114bfdf2" />
+
 
 **Samsung A15 API 36**
 
@@ -273,6 +288,300 @@ PENDIENTE
 <br>Kotlin allocations version actual<br>
 PENDIENTE
 
+# Análisis de perfilación y microoptimizaciones de la aplicación Android  
+## Comparación entre versión 2.0 y versión actual
+
+---
+
+# Contexto general
+
+Se realizó una nueva sesión de perfilamiento comparando:
+
+- **Versión 2.0**
+- **Versión actual optimizada**
+
+Las pruebas fueron ejecutadas en dos dispositivos:
+
+- **Xiaomi Redmi Note 13 Pro — API 34**
+- **Samsung A16 — API 36**
+- **Samsung A15 —  API 36**
+Utilizando las herramientas de Android Studio Profiler:
+
+- Live View Telemetry
+- Kotlin/Java Allocations
+- Memory Profiler
+- CPU Profiler
+
+El objetivo principal fue evaluar:
+
+- Evolución del rendimiento.
+- Consumo de memoria.
+- Estabilidad del heap.
+- Gestión de allocations.
+- Comportamiento del Garbage Collector.
+- Impacto de las optimizaciones implementadas.
+
+---
+
+# 1. Análisis general del comportamiento
+
+## 1.1 Estabilidad de la aplicación
+
+En ambas APIs se observa que la versión actual presenta una ejecución más estable comparada con la versión 2.0.
+
+Los principales indicadores observados fueron:
+
+- Menor crecimiento progresivo de memoria.
+- Reducción de fluctuaciones abruptas.
+- Mejor comportamiento del heap.
+- Menor presión del Garbage Collector.
+- Mayor estabilidad del `RenderThread`.
+
+La aplicación mantiene capacidad de respuesta durante toda la sesión de prueba, sin bloqueos críticos del hilo principal (`MainActivity`).
+
+---
+
+# 2. Análisis de perfilamiento — API 34  
+## Xiaomi Redmi Note 13 Pro
+
+---
+
+# 2.1 Live View Telemetry
+
+## Versión 2.0
+
+En la versión 2.0 se observa:
+
+- Incremento constante del heap.
+- Picos frecuentes de CPU.
+- Mayor actividad del `RenderThread`.
+- Uso elevado de memoria gráfica (`Graphics`) y memoria nativa (`Native`).
+- Variaciones abruptas durante navegación y renderizado.
+
+La memoria total alcanza valores elevados, indicando una mayor presión sobre el heap de la aplicación.
+
+---
+
+## Versión actual
+
+La versión actual presenta:
+
+- Curvas de memoria más uniformes.
+- Menor crecimiento acumulativo.
+- Estabilización progresiva del heap.
+- Menor variación entre eventos de navegación.
+- Reducción visible de picos en CPU.
+
+También se observa:
+
+- Liberación de memoria más eficiente.
+- Menor permanencia de objetos temporales.
+- Mejor comportamiento del Garbage Collector.
+
+---
+
+# 2.2 Kotlin/Java Allocations
+
+## Versión 2.0
+
+La versión 2.0 muestra:
+
+- Alta cantidad de allocations.
+- Creación frecuente de:
+  - `Object[]`
+  - `String`
+  - `byte[]`
+- Mayor número de objetos temporales retenidos.
+
+Esto sugiere:
+
+- Uso intensivo de estructuras temporales.
+- Posibles recomposiciones innecesarias.
+- Procesamiento redundante de datos.
+- Conversión frecuente de strings.
+
+---
+
+## Versión actual
+
+En la versión actual se evidencia:
+
+- Menor presión de allocations.
+- Mayor equilibrio entre allocations y deallocations.
+- Mejor reutilización del heap.
+- Reducción de objetos retenidos.
+
+Además:
+
+- El heap se estabiliza más rápidamente.
+- Las curvas presentan menos ruido.
+- Se reduce la fragmentación aparente de memoria.
+
+---
+
+# 3. Análisis de perfilamiento — API 36  
+## Samsung A16
+
+---
+
+# 3.1 Live View Telemetry
+
+## Versión 2.0
+
+En API 36 la versión 2.0 mantiene:
+
+- Picos periódicos de CPU.
+- Actividad elevada del `RenderThread`.
+- Variabilidad considerable del heap.
+- Uso importante de memoria gráfica.
+
+Aunque Android 15/API 36 mejora el manejo interno de memoria, aún se observa presión moderada del heap.
+
+---
+
+## Versión actual
+
+La versión actual muestra una mejora considerable:
+
+- Curvas más estables.
+- Heap más uniforme.
+- Menor oscilación de memoria nativa.
+- Menor crecimiento sostenido.
+- Liberación de memoria más agresiva y eficiente.
+
+El comportamiento general es más consistente durante toda la ejecución.
+
+---
+
+# 3.2 Kotlin/Java Allocations
+
+## Versión 2.0
+
+Se observa:
+
+- Alta creación de objetos temporales.
+- Variabilidad importante del heap.
+- Incremento progresivo de allocations durante navegación.
+
+Las estructuras más frecuentes continúan siendo:
+
+- `Object[]`
+- `String`
+- `byte[]`
+
+---
+
+## Versión actual
+
+En la versión actual:
+
+- Las allocations se mantienen más controladas.
+- El heap se estabiliza rápidamente después de eventos de interacción.
+- Existe una mejor compensación entre allocations y limpieza de memoria.
+
+Esto reduce:
+
+- Frecuencia del Garbage Collector.
+- Riesgo de pausas de renderizado.
+- Presión sobre memoria nativa.
+
+---
+
+# 4. Hallazgos técnicos relevantes
+
+---
+
+# 4.1 RenderThread como principal consumidor
+
+En ambas APIs se identifica una actividad importante del:
+
+- `RenderThread`
+
+Esto indica que el principal costo de la aplicación sigue estando relacionado con:
+
+- Renderizado de UI.
+- Dibujado de componentes.
+- Actualización de vistas.
+- Recomposición de interfaces.
+
+Aunque la versión actual mejora este comportamiento, aún existen oportunidades de optimización.
+
+---
+
+# 4.2 Consumo gráfico elevado
+
+La memoria `Graphics` representa una parte importante del heap en ambas versiones.
+
+Esto puede estar relacionado con:
+
+- Imágenes de alta resolución.
+- Overdraw.
+- Componentes visuales complejos.
+- Renderizados frecuentes.
+- Recursos no reciclados correctamente.
+
+---
+
+# 4.3 Alta presencia de Strings y Object[]
+
+Las allocations frecuentes de estas estructuras sugieren:
+
+- Construcción reiterativa de listas.
+- Conversión constante de datos.
+- Operaciones repetitivas de transformación.
+- Posibles recomposiciones innecesarias.
+
+
+---
+
+# 5. Comparación global entre versiones
+
+| Métrica | Versión 2.0 | Versión actual |
+|---|---|---|
+| Estabilidad del heap | Media | Alta |
+| Picos de CPU | Frecuentes | Más controlados |
+| Allocations | Elevadas | Moderadas |
+| Liberación de memoria | Irregular | Más eficiente |
+| RenderThread | Alta actividad | Más estable |
+| Heap gráfico | Variable | Más uniforme |
+| Presión del GC | Moderada/Alta | Moderada |
+| Fluidez esperada | Media | Mejorada |
+
+---
+
+# 6. Conclusión general
+
+La versión actual de la aplicación presenta mejoras significativas respecto a la versión 2.0 en ambos dispositivos evaluados.
+
+Las optimizaciones implementadas lograron:
+
+- Mejor estabilidad del heap.
+- Menor crecimiento acumulativo de memoria.
+- Reducción de presión sobre el Garbage Collector.
+- Menor variabilidad del CPU.
+- Mejor comportamiento de allocations/deallocations.
+- Mayor estabilidad del renderizado UI.
+
+No se identificaron fugas críticas de memoria ni bloqueos importantes del hilo principal, lo cual indica una arquitectura más madura y estable.
+
+Sin embargo, aún existen oportunidades importantes de microoptimización relacionadas principalmente con:
+
+- Renderizado UI.
+- Uso de memoria gráfica.
+- Recomposición innecesaria.
+- Allocations temporales.
+- Reutilización de objetos.
+
+Las futuras mejoras deberían enfocarse en:
+
+1. Reducir trabajo del `RenderThread`.
+2. Optimizar imágenes y recursos visuales.
+3. Minimizar allocations temporales.
+4. Mejorar estabilidad del heap durante sesiones prolongadas.
+5. Optimizar recomposición y renderizado de interfaces.
+
+
+En términos generales, la evolución entre la versión 2.0 y la versión actual es positiva y demuestra una mejora clara en eficiencia, estabilidad y administración de recursos en ambas APIs evaluadas.
 
 ---
 
