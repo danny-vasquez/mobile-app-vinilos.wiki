@@ -586,7 +586,112 @@ En términos generales, la evolución entre la versión 2.0 y la versión actual
 ---
 
 # ANÁLISIS DE ACCESIBILIDAD
-(PENDIENTE)
+## 1. Verificación con Android Lint
+
+Como primer paso del análisis de accesibilidad, se ejecutó **Android Lint** sobre el proyecto para detectar advertencias relacionadas con accesibilidad en los archivos de layout y código fuente.
+
+### Resultado
+
+No se encontraron advertencias de accesibilidad en el análisis de Lint.
+
+Android Lint revisa de forma estática aspectos como:
+
+- Ausencia de atributos `contentDescription` en elementos de imagen (`ImageView`, `ImageButton`).
+- Campos de texto sin etiquetas asociadas.
+- Elementos interactivos sin descripción accesible.
+- Uso incorrecto de tamaños de texto fijos que impidan el escalado con las preferencias del usuario.
+
+El resultado limpio confirma que los layouts existentes cumplen con las verificaciones estáticas básicas de accesibilidad que ofrece la herramienta.
+
+---
+
+## 2. Análisis con App de Prueba de Accesibilidad de Google
+
+Se utilizó la **App de Prueba de Accesibilidad de Google (Accessibility Scanner)** ejecutada sobre un dispositivo físico Android. La herramienta evalúa en tiempo de ejecución aspectos como relaciones de contraste entre texto/íconos y sus fondos, tamaño de áreas táctiles, descripciones de contenido para lectores de pantalla (TalkBack) y agrupación lógica de elementos interactivos.
+
+### 2.1 Pantalla analizada: Crear Álbum (`fragment_create_album.xml`)
+
+**Issue 1: Contraste bajo en íconos de dropdown (ratio 1.19, mínimo requerido 3.0)**
+
+`tilGenre` y `tilRecordLabel` no tenían `app:endIconTint` explícito; Material3 aplicaba un tint oscuro sobre el fondo oscuro de la app.
+
+Corrección aplicada: se agregó `app:endIconTint="@color/artist_on_surface_variant"` a ambos dropdowns.
+
+---
+
+**Issue 2: Contraste bajo en hint inline de campos de texto (ratio 1.19, mínimo requerido 4.5)**
+
+`android:textColorHint` no estaba definido explícitamente en los `TextInputEditText`. El hint inline heredaba un color oscuro del sistema en lugar del hint flotante, que sí estaba controlado por `app:hintTextColor`.
+
+Corrección aplicada: se agregó `android:textColorHint="@color/artist_on_surface_variant"` a los 6 campos del formulario.
+
+---
+
+**Issue 3: Descripciones idénticas en dropdowns**
+
+Los campos de Género y Sello generaban el mismo texto en TalkBack: "Mostrar menú desplegable", sin distinción entre ambos.
+
+Corrección aplicada: se agregó `app:endIconContentDescription` único a cada dropdown usando los strings `@string/content_desc_select_genre` y `@string/content_desc_select_record_label`.
+
+---
+
+**Issue 4: ViewGroup de altura fija con texto ajustable**
+
+La Toolbar tenía `layout_height="56dp"` fijo, lo que causaba texto cortado cuando el usuario configuraba tamaños de fuente grandes mediante las opciones de accesibilidad del sistema.
+
+Corrección aplicada: se cambió a `layout_height="wrap_content"` con `android:minHeight="56dp"`.
+
+---
+
+### 2.2 Pantalla analizada: Lista de Artistas (`fragment_artists.xml`)
+
+**Issue 1: Contraste bajo en ícono vinyl (ratio 2.66, mínimo requerido 3.0)**
+
+El ícono usaba `app:tint="@color/md_theme_primary"` (`#6750A4`) sobre el fondo `#1C1B1F`.
+
+Corrección aplicada: se cambió a `@color/md_theme_primary_container` (`#EADDFF`), alcanzando un ratio de contraste de aproximadamente 12:1.
+
+---
+
+**Issue 2: Contraste bajo en texto "VINILOS" (ratio 2.66, mínimo requerido 4.5)**
+
+`android:textColor="@color/md_theme_primary"` (`#6750A4`) sobre fondo oscuro no superaba el umbral WCAG AA para texto.
+
+Corrección aplicada: se cambió a `@color/md_theme_primary_container` (`#EADDFF`).
+
+---
+
+### 2.3 Corrección adicional preventiva: Lista de Álbumes (`fragment_albums.xml`)
+
+El encabezado "VINILOS" en la pantalla de álbumes presentaba el mismo patrón de contraste insuficiente (ícono vinyl + texto con `@color/md_theme_primary`). Si bien el scanner no lo reportó explícitamente en esta pantalla, se aplicó la misma corrección de forma preventiva.
+
+---
+
+### 2.4 Issue descartado: Barra de navegación inferior (ratio 1.01)
+
+El scanner detectó colores `#2F2B38`/`#2F2C39` en la barra de navegación inferior. Estos valores no corresponden a los colores definidos en la app (`bottom_nav_colors.xml` define el estado inactivo como `#9E9E9E` sobre `#2B2930`, con un ratio de aproximadamente 5.8:1 que supera el umbral WCAG AA). Los colores detectados son un artefacto del overlay de elevación de superficie de Material3 en dark mode, fuera del control de la aplicación. El propio scanner indicó que este caso requería revisión manual y no fue corregido.
+
+---
+
+### 2.5 Strings de accesibilidad añadidas a `strings.xml`
+
+| Clave | Valor |
+|---|---|
+| `content_desc_select_genre` | "Seleccionar género" |
+| `content_desc_select_record_label` | "Seleccionar sello discográfico" |
+| `content_desc_app_logo` | "Logo de Vinilos" |
+
+---
+
+### 2.6 Archivos modificados
+
+| Archivo | Cambios realizados |
+|---|---|
+| `fragment_create_album.xml` | Contraste de íconos dropdown, contraste de hints, content descriptions únicas, altura de Toolbar |
+| `fragment_artists.xml` | Contraste de ícono vinyl y texto del encabezado |
+| `fragment_albums.xml` | Contraste de ícono vinyl y texto del encabezado (corrección preventiva) |
+| `strings.xml` | Tres nuevos strings de accesibilidad |
+
 ---
 # ESTRATEGIA DE PRUEBAS
 
