@@ -747,7 +747,66 @@ NetworkServiceAdapter.getArtists()
   │── increment()  ← antes de enviar la petición
   └── decrement()  ← al recibir respuesta o error
 Los tests registran el IdlingResource en @Before y lo desregistran en @After.
+---
+# Pruebas Unitarias — HU07, HU08, HU11
 
+## HU07 — CreateAlbumViewModelTest: Crear un álbum
+
+| # | Prueba |
+|---|---|
+| 1 | `initial state is Idle` |
+| 2 | `createAlbum with valid data transitions to Success` |
+| 3 | `createAlbum with empty name results in Error on name field` |
+| 4 | `createAlbum with blank name results in Error` |
+| 5 | `createAlbum with empty cover results in Error on cover field` |
+| 6 | `createAlbum with invalid cover URL not starting with http results in Error` |
+| 7 | `createAlbum with plain string as cover URL results in Error` |
+| 8 | `createAlbum with https cover URL is accepted` |
+| 9 | `createAlbum with empty releaseDate results in Error on releaseDate field` |
+| 10 | `createAlbum with empty description results in Error on description field` |
+| 11 | `createAlbum with empty genre results in Error on genre field` |
+| 12 | `createAlbum with empty recordLabel results in Error on recordLabel field` |
+| 13 | `createAlbum API error transitions to Error state without field` |
+| 14 | `resetState transitions back to Idle` |
+
+---
+
+## HU08 — AddTrackViewModelTest: Asociar tracks a un álbum
+
+| # | Prueba |
+|---|---|
+| 1 | `initial state is Idle` |
+| 2 | `addTrack with valid name and MM_SS duration transitions to Success` |
+| 3 | `addTrack with valid HH_MM_SS duration transitions to Success` |
+| 4 | `addTrack with empty name results in Error on name field` |
+| 5 | `addTrack with blank name results in Error on name field` |
+| 6 | `addTrack with empty duration results in Error on duration field` |
+| 7 | `addTrack with alphabetic duration results in Error on duration field` |
+| 8 | `addTrack with dash-separated duration results in Error on duration field` |
+| 9 | `addTrack with missing seconds part results in Error on duration field` |
+| 10 | `addTrack API error transitions to Error state without field` |
+| 11 | `resetState transitions back to Idle` |
+
+---
+
+## HU11 — AddCollectorAlbumViewModelTest: Agregar álbum a coleccionista
+
+| # | Prueba |
+|---|---|
+| 1 | `initial state is LoadingCollectors` |
+| 2 | `after collectors load state transitions to Ready with the collector list` |
+| 3 | `load collectors error transitions to Error state` |
+| 4 | `addAlbumToCollector with valid data transitions to Success` |
+| 5 | `addAlbumToCollector with decimal price is accepted` |
+| 6 | `addAlbumToCollector with collectorId minus one results in Error on collector field` |
+| 7 | `addAlbumToCollector with collectorId zero results in Error on collector field` |
+| 8 | `addAlbumToCollector with empty price results in Error on price field` |
+| 9 | `addAlbumToCollector with blank price results in Error on price field` |
+| 10 | `addAlbumToCollector with alphabetic price results in Error on price field` |
+| 11 | `addAlbumToCollector with empty status results in Error on status field` |
+| 12 | `addAlbumToCollector with blank status results in Error on status field` |
+| 13 | `addAlbumToCollector API error transitions to Error state without field` |
+---
 # Pruebas Exploratorias Automatizadas con Monkey
 
 ## Objetivo
