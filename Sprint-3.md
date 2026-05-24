@@ -747,7 +747,9 @@ NetworkServiceAdapter.getArtists()
   │── increment()  ← antes de enviar la petición
   └── decrement()  ← al recibir respuesta o error
 Los tests registran el IdlingResource en @Before y lo desregistran en @After.
+
 ---
+
 # Pruebas Unitarias — HU07, HU08, HU11
 
 ## HU07 — CreateAlbumViewModelTest: Crear un álbum
