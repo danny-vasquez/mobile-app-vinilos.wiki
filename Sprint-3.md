@@ -312,9 +312,9 @@ El objetivo principal fue evaluar:
 
 ---
 
-# 1. Análisis general del comportamiento
+## 1. Análisis general del comportamiento
 
-## 1.1 Estabilidad de la aplicación
+### 1.1 Estabilidad de la aplicación
 
 En ambas APIs se observa que la versión actual presenta una ejecución más estable comparada con la versión 2.0.
 
@@ -330,12 +330,12 @@ La aplicación mantiene capacidad de respuesta durante toda la sesión de prueba
 
 ---
 
-# 2. Análisis de perfilamiento — API 34  
-## Xiaomi Redmi Note 13 Pro
+## 2. Análisis de perfilamiento — API 34  
+### Xiaomi Redmi Note 13 Pro
 
 ---
 
-# 2.1 Live View Telemetry
+### 2.1 Live View Telemetry
 
 ## Versión 2.0
 
@@ -408,12 +408,12 @@ Además:
 
 ---
 
-# 3. Análisis de perfilamiento — API 36  
+## 3. Análisis de perfilamiento — API 36  
 ## Samsung A16
 
 ---
 
-# 3.1 Live View Telemetry
+### 3.1 Live View Telemetry
 
 ## Versión 2.0
 
@@ -442,7 +442,7 @@ El comportamiento general es más consistente durante toda la ejecución.
 
 ---
 
-# 3.2 Kotlin/Java Allocations
+### 3.2 Kotlin/Java Allocations
 
 ## Versión 2.0
 
@@ -476,11 +476,11 @@ Esto reduce:
 
 ---
 
-# 4. Hallazgos técnicos relevantes
+## 4. Hallazgos técnicos relevantes
 
 ---
 
-# 4.1 RenderThread como principal consumidor
+### 4.1 RenderThread como principal consumidor
 
 En ambas APIs se identifica una actividad importante del:
 
@@ -497,7 +497,7 @@ Aunque la versión actual mejora este comportamiento, aún existen oportunidades
 
 ---
 
-# 4.2 Consumo gráfico elevado
+### 4.2 Consumo gráfico elevado
 
 La memoria `Graphics` representa una parte importante del heap en ambas versiones.
 
@@ -511,7 +511,7 @@ Esto puede estar relacionado con:
 
 ---
 
-# 4.3 Alta presencia de Strings y Object[]
+### 4.3 Alta presencia de Strings y Object[]
 
 Las allocations frecuentes de estas estructuras sugieren:
 
@@ -523,7 +523,7 @@ Las allocations frecuentes de estas estructuras sugieren:
 
 ---
 
-# 5. Comparación global entre versiones
+## 5. Comparación global entre versiones
 
 | Métrica | Versión 2.0 | Versión actual |
 |---|---|---|
@@ -538,7 +538,7 @@ Las allocations frecuentes de estas estructuras sugieren:
 
 ---
 
-# 6. Conclusión general
+## 6. Conclusión general
 
 La versión actual de la aplicación presenta mejoras significativas respecto a la versión 2.0 en ambos dispositivos evaluados.
 
