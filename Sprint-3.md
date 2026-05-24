@@ -1062,6 +1062,52 @@ Esto demuestra que la herramienta logró recorrer exitosamente componentes funci
 
 Firebase Test Lab identificó un total de 27 observaciones relacionadas con accesibilidad y usabilidad.
 
+## Estrategia
+
+El análisis de accesibilidad se abordó en dos etapas complementarias: una verificación estática mediante Android Lint y una evaluación dinámica en tiempo de ejecución mediante la App de Prueba de Accesibilidad de Google. Esta combinación permite cubrir tanto los problemas detectables antes de ejecutar la app como aquellos que solo se manifiestan al renderizar la interfaz sobre un dispositivo real.
+
+---
+
+## 1. Verificación estática — Android Lint
+
+Android Lint analiza el código fuente y los archivos de layout sin necesidad de ejecutar la aplicación. En materia de accesibilidad, detecta problemas como ausencia de `contentDescription` en imágenes, campos de texto sin etiquetas asociadas, elementos interactivos sin descripción para lectores de pantalla, y uso de tamaños de texto fijos que impidan el escalado según las preferencias del usuario.
+
+Se ejecutó la inspección completa del proyecto desde Android Studio.
+
+<img width="934" height="710" alt="lint" src="https://github.com/user-attachments/assets/b18359be-e455-4504-a433-07f6619f7d4b" />
+
+*El panel muestra 809 ítems distribuidos entre categorías como Android Lint: Correctness, Internationalization, Performance, Kotlin y XML, entre otras. La categoría Android Lint: Accessibility no aparece en los resultados.*
+
+**Resultado:** no se encontraron advertencias de accesibilidad. Esto indica que los layouts del proyecto cumplen con las verificaciones estáticas básicas que ofrece la herramienta.
+
+---
+
+## 2. Evaluación dinámica — App de Prueba de Accesibilidad de Google
+
+La App de Prueba de Accesibilidad de Google (Accessibility Scanner) evalúa la interfaz en tiempo de ejecución sobre un dispositivo físico Android. A diferencia de Lint, esta herramienta puede medir relaciones de contraste reales entre componentes renderizados, detectar áreas táctiles insuficientes y verificar que los elementos sean correctamente anunciados por TalkBack. Los elementos con problemas se resaltan en pantalla con un recuadro naranja.
+
+Se analizaron dos pantallas: la lista de artistas y el formulario de creación de álbum.
+
+### Pantalla: Lista de Artistas
+
+<img width="1080" height="2400" alt="screen2" src="https://github.com/user-attachments/assets/73f20d8e-ccf4-4479-bee8-d29e9b1317de" />
+
+*El scanner resalta el encabezado "VINILOS" (ícono vinyl + texto) y un elemento de la barra de navegación inferior. Los recuadros naranjas indican componentes con ratio de contraste por debajo del mínimo establecido por WCAG.*
+
+El análisis reveló que el encabezado principal de la pantalla no superaba los umbrales de contraste requeridos: el ícono vinyl obtuvo un ratio de 2.66 (mínimo 3.0 para elementos gráficos) y el texto "VINILOS" también de 2.66 (mínimo 4.5 para texto). Ambos usaban el color primario `#6750A4` sobre el fondo oscuro `#1C1B1F` de la app.
+
+El scanner también marcó un elemento de la barra de navegación inferior con un ratio de 1.01. Sin embargo, los colores detectados no corresponden a los definidos en el código: `bottom_nav_colors.xml` establece un ratio de aproximadamente 5.8:1 para el estado inactivo, que supera WCAG AA. El valor detectado es un artefacto del overlay de elevación de superficie de Material3 en dark mode, fuera del control de la aplicación. El propio scanner indicó revisión manual para este caso.
+
+### Pantalla: Crear Álbum
+
+<img width="1080" height="2400" alt="screen1" src="https://github.com/user-attachments/assets/4921c54d-84c4-41a5-8509-3c521a9d0eea" />
+
+*El scanner resalta múltiples campos del formulario: los campos de texto "Nombre del álbum" y "URL de portada", y los íconos de los dropdowns "Género" y "Sello discográfico". Todos presentaban ratio de contraste insuficiente en hints e íconos de expansión.*
+
+Esta pantalla concentró la mayor cantidad de observaciones. Los hints inline de los seis campos de texto y los íconos de flecha de ambos dropdowns presentaban un ratio de contraste de 1.19, muy por debajo de los mínimos requeridos (4.5 para texto, 3.0 para elementos gráficos). Adicionalmente, los dos dropdowns generaban descripciones idénticas para TalkBack ("Mostrar menú desplegable"), impidiendo que usuarios de lectores de pantalla los distinguieran entre sí. Por último, la Toolbar tenía una altura fija de 56dp que no se adaptaba a tamaños de fuente grandes configurados desde las opciones de accesibilidad del sistema.
+
+---
+
 ## Distribución de hallazgos
 
 | Tipo | Cantidad |
