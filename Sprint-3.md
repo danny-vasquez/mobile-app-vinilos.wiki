@@ -238,7 +238,7 @@ setFragmentResultListener("track_added") { _, _ ->
 | **Validación en servidor vs. cliente** | Los tres ViewModels validan en cliente antes de hacer la petición de red. Esto no elimina la validación en servidor, sino que evita round-trips innecesarios para errores evidentes (campo vacío, URL sin prefijo, formato de duración inválido), reduciendo latencia percibida y carga en el servidor. |
 | **Concurrencia (corrutinas)** | El modelo de callbacks de Volley con `postValue()` funciona correctamente y sin condiciones de carrera para la escala de esta aplicación. Migrar a corrutinas implicaría refactorizar todas las interfaces de repositorio y ViewModels, constituyendo un cambio de arquitectura que excede el alcance de las optimizaciones de sprint. |
 
-# REPORTE DEL PERFILAMIENTO DE LA APP v2.5.0 (PENDIENTE)
+# REPORTE DEL PERFILAMIENTO DE LA APP v2.5.0
 ## Resultados
 **Xioami redmi note 13 pro API 34**
 
