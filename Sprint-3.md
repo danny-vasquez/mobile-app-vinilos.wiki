@@ -369,7 +369,7 @@ También se observa:
 
 ---
 
-# 2.2 Kotlin/Java Allocations
+### 2.2 Kotlin/Java Allocations
 
 ## Versión 2.0
 
