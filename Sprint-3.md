@@ -277,17 +277,6 @@ Kotlin allocations version actual
 <img width="921" height="466" alt="image" src="https://github.com/user-attachments/assets/5f4bdf9c-2226-488d-bdea-a6d2114bfdf2" />
 
 
-**Samsung A15 API 36**
-
-<br>View Live version 2.5.0<br>
-PENDIENTE
-<br>View Live version actual<br>
-PENDIENTE
-<br>Kotlin allocations version 2.5.0.<br>
-PENDIENTE
-<br>Kotlin allocations version actual<br>
-PENDIENTE
-
 # Análisis de perfilación y microoptimizaciones de la aplicación Android  
 ## Comparación entre versión 2.0 y versión actual
 
